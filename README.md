@@ -10,7 +10,7 @@
 
 - 整集或整场先按 Layout 选代表全景定氛围和色调；打斗另定特效标准镜。范围内必需 CK 全部通过并归档后，才进入后续制作；明确跳过则另记（或按即梦 5.5 长词跨镜一致性路线直接出图送审）。
 - CK、正式镜头、返修共用[出片审核规范](skills/tx-layout-atmosphere/references/ck-review.md)：制作端先自检；候选纵向排列，可直接写意见、画线、编号，或通过／退回，支持可选本地 VLM 五维初审。模型与渲染方式不改变审核标准。
-- 退回后逐条返修、重出、复检，再按新版本重新送审。内附[可复用审核页模板](skills/tx-layout-atmosphere/assets/ck-review/)；支持[整集纯图 PureRef 展示板导出](skills/tx-layout-atmosphere/references/ck-review.md#整集-pureref-展示板导出纯图对照)；仓库不含项目实际图片或审核数据。
+- 退回后逐条返修、重出、复检，再按新版本重新送审。仓库内置完整的**踏星审核台 v2**（[web/shot-review-v2/](web/shot-review-v2/README.md)）及[可复用审核页模板](skills/tx-layout-atmosphere/assets/ck-review/)：支持接入 **Antigravity Tools API Proxy**（`/v1/models` 拉取模型、多模态看图整理提示词与代理出图）、即梦原生 / A2E / Codex 多路线调度、新图自动无刷新热更新、底部胶片条绿框（新图）/红框（待发）提醒、非破坏性调色预览及[整集纯图 PureRef 展示板导出](skills/tx-layout-atmosphere/references/ck-review.md#整集-pureref-展示板导出纯图对照)；仓库不含项目实际图片或审核数据。
 
 ## 核心规范与工作流原则
 
@@ -55,6 +55,8 @@ manju-image-guide/
 │   ├── examples.md                    # 典型调用示例与验收场景
 │   └── style-references.json          # 风格参考登记表（含已批准特效基准）
 ├── asset_vault/                       # 单格净图资产库（vault.py + 索引；净图本体不入库）
+├── web/
+│   └── shot-review-v2/                # 踏星审核台 v2（本地审片服务、Antigravity Proxy 接入、多路线返修、.pur 导出）
 └── skills/                            # 全部 4 个核心出图技能包
     ├── tx-layout-atmosphere/
     ├── tx-review-render-router/
@@ -81,4 +83,6 @@ manju-image-guide/
 - `TX_VFX_GIF_LIBRARY`：本地特效 GIF 索引目录（用于 `tx-layout-atmosphere` 补充参考检索）
 - `PUREREF_EXE`：PureRef 2.x 可执行文件路径（用于生成原生 `.pur` 参考板）
 - `TX_AI_ROOT` / `TX_ASSETS_ROOT` / `TX_VAULT_DIR`：AI 工作区根、美术资产源根与净图库目录（`asset_vault/vault.py`、`tx_batch_runner.py` 与 `shot_delivery.py` 共用）
-- `DREAMINA_CANVAS_BIN`：即梦画布官方 CLI 可执行文件（`tx_batch_runner.py` 上传/渲染步骤）
+- `DREAMINA_CANVAS_BIN`：即梦画布官方 CLI 可执行文件（`tx_batch_runner.py` 与审核台即梦路线）
+- `TX_AGY_PROXY_URL` / `TX_AGY_PROXY_KEY` / `TX_AGY_PLANNER_MODEL` / `TX_AGY_IMAGE_MODEL` / `TX_AGY_IMAGE_SIZE`：踏星审核台 Antigravity Tools API Proxy 默认配置（亦可在页面「代理」弹窗中保存）
+- `TX_MIC_APP`：无线收音接收端目录（可选，用于审核台 iPhone 无线收音）

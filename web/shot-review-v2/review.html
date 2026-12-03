@@ -1,0 +1,219 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>踏星｜CK 审核</title>
+<style>
+:root{
+  --bg:#0b0c10; --panel:#13141a; --panel2:#181a22; --panel3:#1f222d;
+  --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.13);
+  --txt:#e6e8ef; --muted:#9196a6; --dim:#64697a;
+  --accent:#38bdf8; --accent-dim:#164e6b;
+  --ok:#34d399; --ok-dim:#144435;
+  --warn:#f59e0b; --bad:#f87171; --bad-dim:#5c2326;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+img{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font:13px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow:hidden;display:flex;flex-direction:column}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--panel3);border:1px solid var(--line2);border-radius:6px;padding:5px 10px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+button:hover:not(:disabled){background:#272b38;border-color:rgba(56,189,248,.45)}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.active{background:var(--accent-dim);border-color:var(--accent);color:#fff}
+select,input[type=color],input[type=text]{background:var(--panel3);border:1px solid var(--line2);border-radius:6px;padding:5px 8px}
+input[type=color]{padding:2px;width:34px;height:28px;cursor:pointer}
+textarea{width:100%;background:#0e0f14;border:1px solid var(--line2);border-radius:6px;padding:8px 10px;resize:vertical;min-height:86px;color:var(--txt);transition:border-color .15s,box-shadow .15s}
+textarea:focus,input[type=text]:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(56,189,248,.16);outline:none}
+
+/* ── 顶栏 ── */
+header{display:flex;align-items:center;gap:8px;padding:7px 14px;background:rgba(19,20,26,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);flex:none}
+header .logo{width:8px;height:8px;border-radius:2px;background:var(--accent);box-shadow:0 0 10px rgba(56,189,248,.7)}
+header h1{font-size:13px;font-weight:600;letter-spacing:.3px;white-space:nowrap}
+header .spacer{flex:1}
+.progress{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--muted);padding:3px 9px;border-radius:6px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.progress b{font-weight:600}
+.pg-ok b{color:var(--ok)} .pg-bad b{color:var(--bad)} .pg-todo b{color:var(--warn)}
+.io{display:flex;gap:8px;align-items:center}
+.io input[type=file]{display:none}
+.io label{background:var(--panel3);border:1px solid var(--line2);border-radius:5px;padding:6px 12px;cursor:pointer}
+.io label:hover{border-color:var(--accent-dim)}
+#nextTodo{font-size:12px;padding:5px 10px}
+
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 336px;min-height:0}
+body.board main{grid-template-columns:minmax(0,1fr)}
+body.board aside{display:none}
+
+/* ── 左：看图区 ── */
+.stage-wrap{display:flex;flex-direction:column;min-width:0;min-height:0;background:#101013}
+.tabs{display:flex;gap:2px;padding:6px 10px 0;background:#1a1a1e;border-bottom:1px solid #0d0d0f}
+.tab{display:flex;align-items:center;gap:8px;padding:6px 14px 8px;border:1px solid transparent;border-bottom:none;border-radius:6px 6px 0 0;background:transparent;color:var(--muted);cursor:pointer;font-size:12px}
+.tab img{width:34px;height:20px;object-fit:cover;border-radius:3px;background:#000;display:block}
+.tab.active{background:#101013;color:var(--txt);border-color:var(--line);position:relative}
+.tab.active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+.tab.no-img img{visibility:hidden}
+.tab:disabled{opacity:.35}
+.tabbar-btn{margin-left:auto;align-self:center;padding:3px 12px;font-size:12px}
+.tabbar-btn.active{background:var(--accent-dim);border-color:var(--accent);color:#fff}
+#cmpBtn{margin-left:6px}
+
+.viewer{flex:1;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.viewer.panning{cursor:grabbing}
+.viewer .frame{position:relative;line-height:0;user-select:none;-webkit-user-select:none}
+.viewer img{max-width:100%;max-height:100%;object-fit:contain;display:block;box-shadow:0 0 0 1px #000,0 8px 40px rgba(0,0,0,.55);cursor:zoom-in;background:#0a0a0c;-webkit-user-drag:none;user-select:none}
+#cmpImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;box-shadow:none;cursor:ew-resize}
+#cmpImg[hidden],#cmpBar[hidden],.cmpTag[hidden]{display:none!important}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.viewer canvas.off{pointer-events:none;visibility:hidden}
+#cmpBar{position:absolute;top:0;bottom:0;width:10px;margin-left:-5px;cursor:ew-resize;z-index:2;touch-action:none}
+#cmpBar::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:var(--accent);box-shadow:0 0 6px rgba(0,0,0,.8)}
+#cmpBar i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:var(--accent);color:#06222a;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;font-style:normal}
+.cmpTag{position:absolute;top:8px;font-size:10px;background:rgba(16,16,19,.85);border:1px solid var(--line);padding:2px 7px;border-radius:3px;z-index:2;pointer-events:none;color:var(--muted)}
+.cmpTag.l{left:8px}.cmpTag.r{right:8px}
+.counter{position:absolute;left:12px;top:10px;background:rgba(16,16,19,.82);border:1px solid var(--line);border-radius:5px;padding:3px 10px;font-size:12px;color:var(--muted);pointer-events:none;z-index:3}
+.zoomhint{position:absolute;right:12px;top:10px;background:rgba(16,16,19,.82);border:1px solid var(--line);border-radius:5px;padding:3px 10px;font-size:11px;color:var(--dim);pointer-events:none;z-index:3}
+.hold-banner{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;max-width:70%;background:rgba(110,50,43,.92);border:1px solid var(--bad);border-radius:6px;padding:7px 14px;font-size:12px;color:#ffd9d2;z-index:3;pointer-events:none}
+
+/* 全部对照（默认主页） */
+.overview{position:absolute;inset:0;overflow-y:auto;background:#101013;z-index:4;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.ov-filter{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;padding:8px 14px;background:rgba(16,16,19,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
+.ov-filter .ft{font-size:11px;color:var(--dim);margin-right:2px}
+.fchip{font-size:11px;padding:3px 10px;border-radius:10px}
+.fchip.active{background:var(--accent-dim);border-color:var(--accent)}
+.ov-cell .tag{position:absolute;left:4px;top:4px;background:rgba(16,16,19,.85);font-size:10px;padding:1px 6px;border-radius:3px;line-height:1.4;color:var(--muted)}
+
+/* 对照行 */
+.ov-table{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr)) 288px;gap:8px;align-items:start;min-width:1060px;padding:10px 14px}
+.ov-head{font-size:11px;color:var(--muted);padding:2px 0}
+.ov-id{display:flex;flex-direction:column;gap:4px;padding-top:2px;cursor:pointer}
+.ov-id b{font-size:12px}
+.ov-id b:hover{color:var(--accent)}
+.ov-id .sname{font-size:10px;color:var(--muted);line-height:1.3}
+.ov-id .cand{font-size:10px;color:var(--dim)}
+.ov-cell{background:#0a0a0c;border:1px solid var(--line);border-radius:5px;overflow:hidden;cursor:pointer;position:relative;line-height:0;min-height:34px}
+.ov-cell img{width:100%;display:block}
+.ov-cell:hover{border-color:var(--accent)}
+.ov-cell.empty{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:11px;line-height:1.5;padding:10px 0;min-height:56px}
+.ov-cell.curcell{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent-dim)}
+.cellhide{display:none!important}
+.ov-ctl{display:flex;flex-direction:column;gap:5px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px}
+.ov-ctl .brow{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ov-ctl textarea{min-height:34px;font-size:11px;padding:4px 7px;resize:vertical}
+.ov-ctl select,.ov-ctl input[type=text]{font-size:11px;padding:3px 6px;width:100%}
+.dimrow{display:flex;gap:4px}
+.dimchip{flex:1;padding:2px 0;font-size:11px;text-align:center;border-radius:4px;border:1px solid var(--line2);background:var(--panel3);color:var(--dim);cursor:pointer}
+.dimchip.ok{background:var(--ok-dim);border-color:var(--ok);color:#cfeeda}
+.dimchip.fail{background:var(--bad-dim);border-color:var(--bad);color:#ffd5cd}
+.dimchip.exception{background:#5c4a1e;border-color:var(--warn);color:#ffe3ad}
+.btnrow{display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+.btnrow button{padding:5px;font-size:12px;font-weight:600}
+.okbtn{background:var(--ok-dim);border-color:var(--ok);color:#dff5e6}
+.revbtn{background:var(--bad-dim);border-color:var(--bad);color:#ffdcd5}
+.ov-ctl .st{font-size:11px;font-weight:600}
+.st.todo{color:var(--warn)} .st.ok{color:var(--ok)} .st.bad{color:var(--bad)}
+.ov-ctl.big textarea{min-height:56px}
+
+/* 胶片条 */
+.filmstrip{flex:none;height:118px;background:#1a1a1e;border-top:1px solid #0d0d0f;padding:8px 10px;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.thumb{flex:none;width:150px;cursor:pointer;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#000;position:relative;transition:border-color .12s}
+.thumb img{width:100%;height:78px;object-fit:cover;display:block;opacity:.62;transition:opacity .12s}
+.thumb:hover img{opacity:.9}
+.thumb.cur{border-color:var(--accent)}
+.thumb.cur img{opacity:1}
+.thumb .lab{height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:#202025;font-size:11px;color:var(--muted)}
+.thumb.cur .lab{color:var(--txt)}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dot.todo{background:var(--warn)} .dot.ok{background:var(--ok)} .dot.bad{background:var(--bad)}
+
+/* ── 右：检查器 ── */
+aside{background:var(--panel);border-left:1px solid #0d0d0f;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+aside>*{padding:12px 14px;border-bottom:1px solid var(--line)}
+aside>*:last-child{border-bottom:none}
+.shot-head .id{font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:9px;border:1px solid}
+.badge.todo{color:var(--warn);border-color:var(--warn);background:rgba(216,162,58,.1)}
+.badge.ok{color:var(--ok);border-color:var(--ok);background:rgba(88,178,122,.1)}
+.badge.bad{color:var(--bad);border-color:var(--bad);background:rgba(224,96,79,.1)}
+.meta{margin-top:6px;color:var(--muted);font-size:12px;display:grid;gap:2px}
+.meta code{color:var(--dim);font-size:11px}
+.note{color:var(--warn);font-size:12px}
+.f-label{font-size:11px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.chips button{font-size:11px;padding:2px 8px;border-radius:9px;color:var(--muted)}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tools button{padding:5px 10px;font-size:12px}
+.hint{font-size:11px;color:var(--dim);margin-top:6px}
+.gate{margin-top:8px;font-size:12px;color:var(--warn)}
+.gate.free{color:var(--ok)}
+.actions{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
+.actions button{padding:10px;font-weight:600;font-size:13px}
+#approve{background:var(--ok-dim);border-color:var(--ok);color:#dff5e6}
+#approve:hover:not(:disabled){background:#37714e}
+#revise{background:var(--bad-dim);border-color:var(--bad);color:#ffdcd5}
+#revise:hover:not(:disabled){background:#8a423a}
+details .sum{font-size:12px;color:var(--muted);cursor:pointer;list-style:none}
+details .sum::before{content:"▸ ";color:var(--dim)}
+details[open] .sum::before{content:"▾ "}
+details .body{padding-top:8px}
+.art img{width:100%;border-radius:5px;cursor:zoom-in;border:1px solid var(--line)}
+.art .src{font-size:11px;color:var(--dim);margin-top:4px;word-break:break-all}
+.checks{display:grid;gap:8px}
+.checks label{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+.checks select{width:100%}
+.ev{margin-top:8px}
+.ev textarea{min-height:64px;font-size:12px}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr) 280px}}
+</style>
+<link rel="stylesheet" href="review.css">
+<header>
+<div class="logo"></div><h1>踏星</h1>
+<select id="scope" aria-label="选择集数或 CK 批次"></select><div class="spacer"></div><button type="button" id="lightboxToggle" aria-haspopup="dialog" title="全集主版本缩略图总览">光箱</button><button type="button" id="fillEvidence" title="补全缺失的同镜 Layout 与分镜参考">补全证据</button><button id="reload" title="重新扫描本地成图目录">刷新</button><button type="button" id="proxyConfigBtn" aria-haspopup="dialog" title="配置 Antigravity API Proxy 与可用模型">代理</button><button id="phoneToggle" title="iPhone 无线收音连接">收音</button><button id="batchRepair" disabled title="一次性提交已加入待返修队列的镜头">批量返修 · 0</button><button type="button" id="repairDrawerToggle" aria-expanded="false" title="查看返修队列进度与历史">进度</button><span id="repairNotice" role="status" hidden></span>
+<div class="progress"><span class="pg-ok">通过 <b id="pg-ok">0</b></span><span class="pg-bad">退回 <b id="pg-bad">0</b></span><span class="pg-todo">待审 <b id="pg-todo">0</b></span></div>
+
+<button id="nextTodo" title="跳到下一个待确认（快捷键 N）">下一待审</button>
+<div class="io"><button type="button" id="exportPur" title="导出本集全部主版本为 PureRef (.pur)">导出 .pur</button><details class="header-menu"><summary>记录 ▾</summary><div class="header-menu-pop"><button id="export" type="button">导出本批记录</button><label class="menu-upload">恢复记录<input id="import" type="file" accept=".json,application/json"></label></div></details></div>
+</header>
+<section id="phonePanel" hidden><img id="phoneQR" alt="iPhone 收音二维码"><div><b id="phoneState">正在启动 iPhone 收音…</b><div><a id="phoneLink" target="_blank" rel="noreferrer"></a></div><div>iPhone 连上同一局域网 Wi-Fi，扫码进入后点「开始待命」。</div><a id="phoneSetup" target="_blank" rel="noreferrer">首次使用：安装并信任证书</a></div></section>
+<main>
+<section class="stage-wrap">
+<div class="tabs" id="tabs"><button id="cmpBtn" class="tabbar-btn" title="成图与 Layout 拖杆对比（快捷键 C）">对比 Layout</button><button id="prevCmpBtn" class="tabbar-btn" title="与同镜另一版本拖杆对比">对比版本</button><button id="ovbtn" class="tabbar-btn active" title="一屏对照全部镜头（快捷键 G）">全部对照</button></div>
+<div class="viewer" id="viewer"><button type="button" id="gradeToggle" aria-expanded="false">调色</button><div class="counter" id="counter"></div><div class="zoomhint" id="zoomhint" hidden>滚轮缩放 · 拖拽平移 · Esc 复位</div><div class="frame" id="frame"><img id="annotImage" alt="" draggable="false"><img id="cmpImg" alt="" draggable="false" hidden><canvas id="canvas"></canvas><div id="cmpBar" hidden><i>⇔</i></div><span class="cmpTag l" id="cmpTagL" hidden>Layout</span><span class="cmpTag r" id="cmpTagR" hidden>成图</span></div><div class="hold-banner" id="holdbar" hidden></div><div class="overview" id="overview"></div></div>
+<div class="filmstrip" id="film"></div>
+</section>
+<aside>
+<div class="shot-head"><div class="id"><span id="sid"></span><span class="badge todo" id="badge">待确认</span></div><div class="meta" id="meta"></div><div class="note" id="note" hidden></div></div>
+<section id="history"><div class="f-label">同镜版本</div><div id="versionList"></div><div class="history-actions"><button id="promote">设为主版本</button><button id="prune">清理备用版</button><button id="deleteVersion">删除当前版</button></div></section>
+<section id="qualityPanel" hidden><div class="f-label">预审建议</div><div id="qualityList"></div></section>
+<section id="voice"><div class="f-label">语音返修</div><div class="tools"><button id="phoneRecord" disabled>iPhone</button><button id="voiceStart">电脑录音</button><label class="upload">导入<input id="voiceImport" type="file" accept=".wav,.webm,.ogg,.m4a,.mp3,.mp4"></label></div><div class="hint" id="voiceHint" hidden></div><div id="voiceList"></div></section>
+<div><div class="f-label">修改意见</div><div class="chips" id="chips"></div><textarea id="feedback" placeholder="填写修改意见，或在左图圈画 / 编号…"></textarea><div class="gate" id="gate" hidden></div><div id="proxySummaryCard" class="proxy-summary" hidden></div><details id="routeControls" class="route-details"><summary>切换路线与模型</summary><div class="render-route"><label>整理方式 <select id="plannerBackend"></select></label><label>整理模型 <select id="plannerModel"></select></label><label>推理强度 <select id="plannerEffort"></select></label><label>平台出口 <select id="renderPlatform"></select></label><label>出图模型 <select id="renderModel"></select></label></div></details><small id="renderRouteHint" hidden></small><div class="actions"><button id="approve">通过</button><button id="revise">退回并返修</button><button id="queueRepair">加入待返修</button></div></div>
+<div><div class="f-label">画面批注</div><div class="tools"><button id="pen" title="拖拽画笔圈出修改区域">画笔</button><button id="pin" title="点击落下序号标记">编号</button><input id="color" type="color" value="#ff8957" title="批注颜色"><button id="undo" title="撤销上一笔（Ctrl+Z）">撤销</button><button id="clear" title="清空当前图层批注">清空</button></div></div>
+<details class="art"><summary class="sum">美术设计依据</summary><div class="body"><img id="art" alt="" hidden><div class="src" id="artSource"></div><div class="note" id="artNote"></div></div></details>
+<details><summary class="sum">一致性核对</summary><div class="body checks"><label>适用设计状态 <select id="basis"><option value="">待核对</option><option value="matched">已核到并确认适用版本</option><option value="none">已查，无适用设计</option></select></label><div id="dimchecks" class="checks"></div><label class="ev">核对依据 / 偏离理由<textarea id="evidence" placeholder="例：对照设计图，入口在右、间接冷光。"></textarea></label></div></details>
+<details><summary class="sum">生成信息</summary><div class="body"><div class="meta" id="geninfo"></div></div></details>
+</aside>
+</main>
+<script>
+(async()=>{
+ const chosen=new URLSearchParams(location.search).get('scope')||'EP003';
+ const hint=document.createElement('div');hint.id='startHint';hint.textContent='正在载入审核镜头…';document.querySelector('header').append(hint);
+ function decode(src){
+   const data={};
+   for(const line of src.split('\n')){
+     const m=line.match(/^window\.([A-Z_]+)\s*=\s*(.*);\s*$/);
+     if(m)data[m[1]]=JSON.parse(m[2]);
+   }
+   return data;
+ }
+ async function fetchData(scope){
+   const params=new URLSearchParams(location.search);params.set('scope',scope);
+   const res=await fetch('/data.js?'+params);
+   if(!res.ok)throw Error('审核数据读取失败');
+   return decode(await res.text());
+ }
+ try{
+   const first=await fetchData(chosen);
+   if(new URLSearchParams(location.search).has('refresh')){const clean=new URL(location);clean.searchParams.delete('refresh');history.replaceState(null,'',clean)}
+   for(const key of ['CK_EPISODE','CK_DATA','CK_ARCHIVED','TX_SCOPES','TX_SELECTED','TX_RENDER_ROUTES','TX_RENDER_LABELS','TX_RENDER_DEFAULTS','TX_PLANNER','TX_PROXY_CONFIG','TX_PAID_CAP','TX_REPAIR_PARALLEL','TX_TOKEN'])window[key]=first[key];
+   for(const name of ['review.js','extras.js']){
+     await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=name;s.onload=resolve;s.onerror=()=>reject(Error('审核界面加载失败'));document.body.append(s)});
+   }
+   hint.remove();
+ }catch(e){hint.textContent=e.message+'，请刷新重试。'}
+})();
+</script></html>
