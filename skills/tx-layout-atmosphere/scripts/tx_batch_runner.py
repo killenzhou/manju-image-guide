@@ -15,6 +15,7 @@ import concurrent.futures
 import json
 import os
 import pathlib
+import re
 import secrets
 import shutil
 import subprocess
@@ -95,6 +96,89 @@ def _atomic_write_json(path: pathlib.Path, data: Any) -> None:
     os.replace(tmp, path)
 
 
+_REF_TOKEN_RE = re.compile(r"\{\{ref:([^}]+)\}\}")
+
+
+def _ref_match_keys(ref: dict[str, Any], idx: int) -> set[str]:
+    keys = {str(idx)}
+    for k in ("vault_raw", "vault", "vault_spec"):
+        val = str(ref.get(k) or "").strip()
+        if val:
+            keys.add(val)
+    fp = str(ref.get("file") or "").strip()
+    if fp:
+        keys.add(pathlib.Path(fp).name)
+    return keys
+
+
+def validate_prompt_placeholders(
+    prompt: str,
+    refs: list[dict[str, Any]],
+    allow_unbound: bool = False,
+    stem: str = "",
+) -> None:
+    """Validate that prompt binds {{plate}} and every reference via {{ref:...}}."""
+    prefix = f"[{stem}] " if stem else ""
+    tokens = _REF_TOKEN_RE.findall(prompt)
+    key_sets = [_ref_match_keys(r, idx) for idx, r in enumerate(refs)]
+    for tok in tokens:
+        t = tok.strip()
+        if not any(t in ks for ks in key_sets):
+            raise ValueError(f"{prefix}Unknown placeholder {{{{ref:{tok}}}}} not found in shot references")
+
+    if allow_unbound:
+        return
+
+    missing: list[str] = []
+    if "{{plate}}" not in prompt:
+        missing.append("{{plate}}")
+    for idx, (r, ks) in enumerate(zip(refs, key_sets)):
+        if not any(tok.strip() in ks for tok in tokens):
+            label = r.get("vault_spec") or r.get("vault") or pathlib.Path(str(r.get("file") or idx)).name
+            missing.append(f"{{{{ref:{label}}}}} (or {{{{ref:{idx}}}}})")
+    if missing:
+        raise RuntimeError(
+            f"{prefix}Prompt is missing required @asset inline bindings: {', '.join(missing)}. "
+            "Bind every plate/reference in prompt text (or pass --allow-unbound-refs for legacy specs)."
+        )
+
+
+def resolve_prompt_mentions(
+    prompt: str,
+    plate_rid: str,
+    refs: list[dict[str, Any]],
+    ref_rids: list[str],
+    allow_unbound: bool = False,
+    stem: str = "",
+) -> str:
+    """Replace {{plate}} and {{ref:...}} placeholders with Dreamina {{res:<rid>}} mentions."""
+    prefix = f"[{stem}] " if stem else ""
+    validate_prompt_placeholders(prompt, refs, allow_unbound=allow_unbound, stem=stem)
+
+    if len(refs) != len(ref_rids):
+        raise ValueError(f"{prefix}refs/ref_rids length mismatch: {len(refs)} != {len(ref_rids)}")
+
+    key_to_rid: dict[str, str] = {}
+    for idx, (r, rid) in enumerate(zip(refs, ref_rids)):
+        for k in _ref_match_keys(r, idx):
+            key_to_rid[k] = rid
+
+    resolved = prompt.replace("{{plate}}", f"{{{{res:{plate_rid}}}}}")
+    resolved = _REF_TOKEN_RE.sub(lambda m: f"{{{{res:{key_to_rid[m.group(1).strip()]}}}}}", resolved)
+
+    if not allow_unbound:
+        missing_rids: list[str] = []
+        if f"{{{{res:{plate_rid}}}}}" not in resolved:
+            missing_rids.append(f"plate:{{{{res:{plate_rid}}}}}")
+        for idx, rr in enumerate(ref_rids):
+            if f"{{{{res:{rr}}}}}" not in resolved:
+                missing_rids.append(f"ref[{idx}]:{{{{res:{rr}}}}}")
+        if missing_rids:
+            raise RuntimeError(f"{prefix}Resolved prompt missing {{{{res:...}}}} bindings: {', '.join(missing_rids)}")
+
+    return resolved
+
+
 # ---------------------------------------------------------------------------
 # Subcommand 1: prepare
 # ---------------------------------------------------------------------------
@@ -157,8 +241,11 @@ def cmd_prepare(args: argparse.Namespace) -> None:
             pim.load()
             pw, ph = pim.size
             mattes = shot_delivery.detected_matte(pim)
-            if mattes:
+            dark_plate_reason = str(sh.get("allow_dark_plate_reason") or "").strip()
+            if mattes and not dark_plate_reason:
                 raise ValueError(f"[{stem}] Matte detected in plate {plate_src}: {mattes}")
+            if mattes and dark_plate_reason:
+                print(f"[prepare][dark-plate] {stem}: {mattes} ({dark_plate_reason})")
 
         # Ensure plate copy inside work_dir/plates and output_dir/evidence
         plate_dst = plates_dir / plate_src.name
@@ -186,10 +273,17 @@ def cmd_prepare(args: argparse.Namespace) -> None:
                     "role": r["role"],
                     "borrow": r["borrow"],
                     "exclude": r["exclude"],
+                    "vault_raw": v_spec,
                     "vault_spec": v_item["spec"],
                     "source_rel": v_item.get("source_rel"),
                 }
             else:
+                if r.get("role") == "character" and not getattr(args, "allow_nonvault_char", False):
+                    raise RuntimeError(
+                        f"[{stem}] Character reference must use a verified 'vault' slot (got raw file: {r.get('file')}). "
+                        "Register official Shading/Design assets in asset_vault first to prevent Layout grey-model contamination "
+                        "(or pass --allow-nonvault-char only for explicit emergency overrides)."
+                    )
                 ref_file = resolve_path(r["file"], base_dirs)
                 if not ref_file.is_file():
                     raise FileNotFoundError(f"[{stem}] Reference file not found: {ref_file}")
@@ -234,6 +328,13 @@ def cmd_prepare(args: argparse.Namespace) -> None:
             first_ref = pathlib.Path(brief_refs[0]["file"])
             shutil.copy2(first_ref, evidence_dir / first_ref.name)
             art_rel = f"evidence/{first_ref.name}"
+
+        validate_prompt_placeholders(
+            sh["prompt"],
+            brief_refs,
+            allow_unbound=getattr(args, "allow_unbound_refs", False),
+            stem=stem,
+        )
 
         brief_obj = {
             "shot": sid,
@@ -521,6 +622,7 @@ def _render_one_shot(
     bf_path: pathlib.Path,
     work_dir: pathlib.Path,
     spec: dict[str, Any],
+    allow_unbound_refs: bool = False,
 ) -> tuple[str, str, int, int, Any]:
     brief = json.loads(bf_path.read_text(encoding="utf-8"))
     sid = brief["shot"]
@@ -549,6 +651,14 @@ def _render_one_shot(
             path_rids.get(str(pathlib.Path(r["file"]).resolve())) or state["ref_rids"][pathlib.Path(r["file"]).name]
             for r in brief.get("references", [])
         ]
+        resolved_prompt = resolve_prompt_mentions(
+            brief["prompt"],
+            plate_rid,
+            brief.get("references", []),
+            ref_rids,
+            allow_unbound=allow_unbound_refs,
+            stem=stem,
+        )
         input_rids = {plate_rid} | set(ref_rids)
         shots_map = state.setdefault("shots", {})
         existing = shots_map.get(stem, {})
@@ -618,6 +728,7 @@ def _render_one_shot(
             parsed = wait_json or run_json
             _atomic_write_json(meta_path, {
                 "idx": idx, "shot": sid, "stem": stem, "node_id": node_id, "submit_id": submit_id,
+                "prompt_resolved": resolved_prompt,
                 "confirm": conf_json, "run": run_json, "wait": wait_json, "wait_rc": rc_wait, "wait_stderr": wait_err[:4000],
             })
             if parsed:
@@ -635,7 +746,7 @@ def _render_one_shot(
                 "--count", "1",
                 "--credit-ceiling", credit_ceiling,
                 "--ratio", ratio,
-                "--prompt", brief["prompt"],
+                "--prompt", resolved_prompt,
                 "--run", "--wait", "--yes", "--non-interactive",
                 "--format", "json",
                 "--ref", f"res:{plate_rid}",
@@ -651,6 +762,7 @@ def _render_one_shot(
 
             _atomic_write_json(meta_path, {
                 "idx": idx, "shot": sid, "stem": stem, "node_id": node_id, "submit_id": submit_id,
+                "prompt_resolved": resolved_prompt,
                 "returncode": rc, "parsed": parsed, "stdout": out_txt[:8000], "stderr": err_txt[:4000],
             })
             if rc == 2:
@@ -744,7 +856,10 @@ def cmd_render(args: argparse.Namespace) -> None:
     print(f"[render] Running {len(jobs)} jobs (workers={args.workers})", flush=True)
     failures = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futs = {pool.submit(_render_one_shot, cli, idx, bf, work_dir, spec): bf.name for idx, bf in jobs}
+        futs = {
+            pool.submit(_render_one_shot, cli, idx, bf, work_dir, spec, getattr(args, "allow_unbound_refs", False)): bf.name
+            for idx, bf in jobs
+        }
         for fut in concurrent.futures.as_completed(futs):
             nm = futs[fut]
             try:
@@ -1000,6 +1115,8 @@ def main() -> None:
     p_prep.add_argument("--spec", type=pathlib.Path, required=True)
     p_prep.add_argument("--strict-vault", action="store_true")
     p_prep.add_argument("--allow-draft", action="store_true")
+    p_prep.add_argument("--allow-nonvault-char", action="store_true", help="Allow raw non-vault file for role=character (emergency only)")
+    p_prep.add_argument("--allow-unbound-refs", action="store_true", help="Bypass mandatory {{plate}}/{{ref:...}} inline binding check (legacy specs only)")
 
     p_up = sub.add_parser("upload", help="Upload plates & refs to Dreamina canvas with SHA-256 dedup cache")
     p_up.add_argument("--spec", type=pathlib.Path, required=True)
@@ -1009,6 +1126,7 @@ def main() -> None:
     p_ren.add_argument("--spec", type=pathlib.Path, required=True)
     p_ren.add_argument("--workers", type=int, default=2)
     p_ren.add_argument("--shots", default="", help="Optional comma-separated stems or shot IDs")
+    p_ren.add_argument("--allow-unbound-refs", action="store_true", help="Bypass mandatory {{res:...}} inline binding check (legacy specs only)")
 
     p_qc = sub.add_parser("qc-board", help="Generate comparison QC board")
     p_qc.add_argument("--spec", type=pathlib.Path, required=True)

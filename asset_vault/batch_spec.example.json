@@ -44,7 +44,7 @@
         "other": "仅升级真实材质、穿云光照与空气纵深"
       },
       "prompt_tier": "full",
-      "prompt": "在此编写完整的镜头出图提示词（大场面详尽写透空间、防串味与光照关系，写透即止，无需凑固定字数）...",
+      "prompt": "100%锁定{{plate}}的广角俯仰机位、人物急掠背影动作与山体轮廓，清除{{plate}}四周视口安全框线。场景严格按{{plate}}视角重投影{{ref:Scence/QianXianZhenDi:gorge}}的峡谷岩石与金属栈桥材质（严禁抄参考图原机位）；前景人物绑定{{ref:Character/LuYin_Xin:back}}的黑色短发与蓝色丹宁拼皮夹克（背部白色骷髅骨纹图腾），配合破晓穿云侧逆光完成写实CG渲染（写透空间、防串味与光照关系，写透即止，无需凑固定字数）。",
       "output_name": "Ep003_sc005_001_Example_v01_4K.png",
       "t_label": "EP003 第5场（3-5-1 陆隐贴崖疾飞）",
       "art_ref": "vault:Scence/QianXianZhenDi:gorge",
