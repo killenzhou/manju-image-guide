@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
@@ -11,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
-from datetime import date
+from datetime import date, datetime
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 SKILL = Path(__file__).resolve().parents[1]
@@ -58,6 +59,13 @@ def canonical(value):
         if match:
             part = dict(parse_qsl(p.query)).get('p', '1')
             return f'bilibili:{match[1]}:{part}'
+    if host in {'www.douyin.com', 'douyin.com', 'm.douyin.com', 'www.iesdouyin.com', 'iesdouyin.com'}:
+        match = re.search(r'/(?:video|note|share/video)/(\d+)', p.path)
+        if match:
+            return f'douyin:{match[1]}'
+        vid = dict(parse_qsl(p.query)).get('modal_id') or dict(parse_qsl(p.query)).get('vid')
+        if vid and vid.isdigit():
+            return f'douyin:{vid}'
     if p.scheme == 'file':
         return value.casefold() if sys.platform == 'win32' else value
     pairs = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
@@ -291,6 +299,198 @@ def library_search(args):
     return sorted(rows, key=lambda row: (row['title'], row['id']))
 
 
+def _merge_unique(existing, extra):
+    merged = list(existing or [])
+    for item in extra or []:
+        val = str(item).strip()
+        if val and val not in merged:
+            merged.append(val)
+    return merged
+
+
+def _prepare_douyin_media(source_url, stage, args, segment):
+    from douyin_dl import DouyinDownloadError, download_douyin
+    from media import archive_douyin_video
+
+    raw_mp4 = stage / 'downloaded.mp4'
+    try:
+        dl_info = download_douyin(
+            source_url,
+            raw_mp4,
+            cookie=args.cookie,
+            api_base=args.api_base,
+            api_token=args.api_token,
+        )
+    except DouyinDownloadError as exc:
+        raise RuntimeError(str(exc)) from exc
+    digest = file_hash(raw_mp4)
+    files = archive_douyin_video(
+        raw_mp4,
+        stage,
+        fmt=args.format,
+        segment=segment,
+        gif_fps=args.gif_fps,
+        gif_width=args.gif_width,
+    )
+    raw_mp4.unlink(missing_ok=True)
+    resolved_seg = files.pop('segment', segment)
+    media_meta = {
+        'aweme_id': dl_info['aweme_id'],
+        'author': dl_info['author'],
+        'duration_s': dl_info['duration_s'],
+        'stream': dl_info['best_stream'],
+        'downloaded_at': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+    }
+    return dl_info, digest, files, resolved_seg, media_meta
+
+
+def douyin_save(args):
+    library = args.library.resolve()
+    library.mkdir(parents=True, exist_ok=True)
+    segment = bounds(args.range) if args.range else None
+
+    if args.upgrade_id:
+        rid = args.upgrade_id.upper()
+        if not REF_ID.fullmatch(rid):
+            raise ValueError('参考 ID 格式无效')
+        folder = library / rid
+        ref_path = folder / 'reference.json'
+        if not ref_path.is_file():
+            raise ValueError(f'未找到参考条目：{ref_path}')
+        record = read(ref_path)
+        source_url = args.url or record.get('source_url')
+        if not source_url:
+            raise ValueError('该参考条目缺少 source_url，请通过 --url 指定抖音链接')
+        if segment is None and record.get('segment') is not None:
+            segment = bounds(record['segment'])
+
+        stage = Path(tempfile.mkdtemp(prefix='.dy-upgrade-', dir=folder))
+        try:
+            dl_info, digest, files, resolved_seg, media_meta = _prepare_douyin_media(
+                source_url, stage, args, segment
+            )
+            move_names = [
+                name
+                for name in (files.get('original_mp4'), files.get('clip_mp4'), files.get('gif'))
+                if name
+            ] + list(files.get('frames') or [])
+            for fname in move_names:
+                os.replace(stage / fname, folder / fname)
+
+            tags = [t for t in (record.get('tags') or []) if t != '待原文件']
+            record['tags'] = _merge_unique(tags, args.tag)
+            record['shots'] = _merge_unique(record.get('shots'), args.shot)
+            record['status'] = 'media'
+            record['source_sha256'] = digest
+            record['segment'] = resolved_seg
+            record['files'] = files
+            record['downloader'] = 'Evil0ctal/Douyin_TikTok_Download_API'
+            record['media_meta'] = media_meta
+            if args.title:
+                record['title'] = args.title.strip()
+            if args.category:
+                record['category'] = args.category.strip()
+            if args.note:
+                record['borrow'] = args.note.strip()
+            if args.allow_generation and files.get('frames'):
+                record['allow_generation'] = True
+
+            tmp_json = stage / 'reference.json'
+            write(tmp_json, record)
+            os.replace(tmp_json, ref_path)
+            return {
+                'id': rid,
+                'status': 'upgraded_to_media',
+                'folder': str(folder),
+                'aweme_id': dl_info['aweme_id'],
+                'files': files,
+            }
+        finally:
+            if stage.exists() and stage.resolve().parent == folder and stage.name.startswith('.dy-upgrade-'):
+                shutil.rmtree(stage, ignore_errors=True)
+
+    snap_item = None
+    if args.snapshot:
+        if not args.id:
+            raise ValueError('使用 --snapshot 时必须提供 --id')
+        snapshot = read(args.snapshot)
+        want = args.id.strip()
+        snap_item = next(
+            (
+                i
+                for i in snapshot['items']
+                if i['id'] == want
+                or i['id'] == want.zfill(2)
+                or want.upper() in [str(t).upper() for t in (i.get('tags') or [])]
+            ),
+            None,
+        )
+        if snap_item is None:
+            raise ValueError(f'候选编号 {want} 不在该次查询快照中')
+        if segment is None and snap_item.get('segment') is not None:
+            segment = bounds(snap_item['segment'])
+
+    source_url = args.url or (snap_item['url'] if snap_item else None)
+    if not source_url:
+        raise ValueError('请提供 --upgrade-id、--url 或 --snapshot + --id')
+
+    stage = Path(tempfile.mkdtemp(prefix='.ref-staging-', dir=library))
+    try:
+        dl_info, digest, files, resolved_seg, media_meta = _prepare_douyin_media(
+            source_url, stage, args, segment
+        )
+        key = [f"douyin:{dl_info['aweme_id']}", resolved_seg, 'media']
+        rid = 'TXREF-' + hashlib.sha256(json.dumps(key, ensure_ascii=False).encode()).hexdigest()[:12].upper()
+        target = library / rid
+        if (target / 'reference.json').is_file():
+            return {'id': rid, 'status': 'already saved; unchanged', 'folder': str(target)}
+
+        title = (args.title or (snap_item['title'] if snap_item else dl_info['title'])).strip()
+        category = (args.category or (snap_item['category'] if snap_item else '抖音成片参考')).strip()
+        source = (snap_item['source'] if snap_item else f"抖音 · {dl_info['author']}").strip()
+        borrow = (args.note or (snap_item['reason'] if snap_item else dl_info['title'])).strip()
+        tags = _merge_unique((snap_item.get('tags') if snap_item else ['抖音', '成片参考']), args.tag)
+        record = {
+            'schema': 1,
+            'id': rid,
+            'status': 'media',
+            'source_url': dl_info['url'],
+            'source': source,
+            'title': title,
+            'category': category,
+            'kind': 'video',
+            'segment': resolved_seg,
+            'borrow': borrow,
+            'tags': tags,
+            'shots': _merge_unique([], args.shot),
+            'permission': 'reference',
+            'evidence': '用户确认抖音成片参考并由 Douyin_TikTok_Download_API 本地拉取无水印视频',
+            'license_url': None,
+            'allow_generation': bool(args.allow_generation and files.get('frames')),
+            'source_sha256': digest,
+            'downloader': 'Evil0ctal/Douyin_TikTok_Download_API',
+            'media_meta': media_meta,
+            'files': files,
+        }
+        write(stage / 'reference.json', record)
+        try:
+            stage.rename(target)
+        except OSError:
+            if (target / 'reference.json').is_file():
+                return {'id': rid, 'status': 'already saved; unchanged', 'folder': str(target)}
+            raise
+        return {
+            'id': rid,
+            'status': 'media',
+            'folder': str(target),
+            'aweme_id': dl_info['aweme_id'],
+            'files': files,
+        }
+    finally:
+        if stage.exists() and stage.resolve().parent == library and stage.name.startswith('.ref-staging-'):
+            shutil.rmtree(stage, ignore_errors=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(required=True)
@@ -327,6 +527,26 @@ def main():
     p.add_argument('query')
     p.add_argument('--library', type=Path, default=DEFAULT_LIBRARY)
     p.set_defaults(action=library_search)
+    p = sub.add_parser('douyin-save', help='下载抖音无水印视频并入库或补齐已有条目媒体')
+    p.add_argument('--upgrade-id', help='原地补齐已存在的 TXREF-* 链接条目')
+    p.add_argument('--url', help='抖音视频链接或分享文本')
+    p.add_argument('--snapshot', type=Path, help='可选：候选快照 results.json')
+    p.add_argument('--id', help='配合 --snapshot 的候选编号（如 01 或 DY-01）')
+    p.add_argument('--library', type=Path, default=DEFAULT_LIBRARY)
+    p.add_argument('--format', choices=['mp4', 'gif', 'both'], default='both')
+    p.add_argument('--range', type=float, nargs=2, metavar=('START', 'END'))
+    p.add_argument('--gif-fps', type=int, default=15)
+    p.add_argument('--gif-width', type=int, default=720)
+    p.add_argument('--title')
+    p.add_argument('--category')
+    p.add_argument('--note')
+    p.add_argument('--shot', action='append', default=[])
+    p.add_argument('--tag', action='append', default=[])
+    p.add_argument('--allow-generation', action='store_true')
+    p.add_argument('--cookie', help='显式传入抖音 Cookie')
+    p.add_argument('--api-base', help='可选：自建 Douyin_TikTok_Download_API 服务地址')
+    p.add_argument('--api-token', help='可选：自建 API Bearer Token')
+    p.set_defaults(action=douyin_save)
     args = parser.parse_args()
     try:
         print(json.dumps(args.action(args), ensure_ascii=False, indent=2, allow_nan=False))

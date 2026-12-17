@@ -328,7 +328,7 @@ def load_catalog():
     return items, archived
 
 
-from repair_policy import ROUTES, MODEL_LABELS, PLANNER_OPTIONS, DEFAULT_PLATFORM, DEFAULT_IMAGE_MODEL
+from repair_policy import ROUTES, MODEL_LABELS, PLANNER_OPTIONS, DEFAULT_PLATFORM, DEFAULT_IMAGE_MODEL, DEFAULT_PAID_CAP
 import antigravity_proxy
 from review_actions import attach
 services, preferences, extra_get, extra_post = attach(S,write,inside,sha,date)
@@ -409,7 +409,7 @@ class Handler(BaseHTTPRequestHandler):
                     if p.is_file():
                         r['sessions'] = [{**rec,'transcript':S['speech'].status(r['key'],rec['id'])} for rec in read(p)]
                 settings = dict(CK_EPISODE=scope, CK_DATA=rows, CK_ARCHIVED=archived,
-                                TX_SCOPES=scopes, TX_SELECTED=selected, TX_RENDER_ROUTES=ROUTES, TX_RENDER_LABELS=MODEL_LABELS, TX_PLANNER=PLANNER_OPTIONS, TX_PROXY_CONFIG=antigravity_proxy.public_config(S['root']), TX_PAID_CAP=False, TX_REPAIR_PARALLEL=S["repairs"].parallelism if hasattr(S.get("repairs"),"parallelism") else 1, TX_RENDER_DEFAULTS=dict(platform=DEFAULT_PLATFORM,model=DEFAULT_IMAGE_MODEL), TX_TOKEN=S['token'])
+                                TX_SCOPES=scopes, TX_SELECTED=selected, TX_RENDER_ROUTES=ROUTES, TX_RENDER_LABELS=MODEL_LABELS, TX_PLANNER=PLANNER_OPTIONS, TX_PROXY_CONFIG=antigravity_proxy.public_config(S['root']), TX_PAID_CAP=DEFAULT_PAID_CAP, TX_REPAIR_PARALLEL=S["repairs"].parallelism if hasattr(S.get("repairs"),"parallelism") else 1, TX_RENDER_DEFAULTS=dict(platform=DEFAULT_PLATFORM,model=DEFAULT_IMAGE_MODEL), TX_TOKEN=S['token'])
                 js = ''.join('window.' + key + '=' + json.dumps(val, ensure_ascii=False) + ';\n'
                              for key, val in settings.items())
                 return self.send(200, js.encode(), 'text/javascript; charset=utf-8')

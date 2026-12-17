@@ -38,6 +38,8 @@ const stateOf=r=>{
  return isUnseenNew(r)?{text:'新版待审',cls:'new'}:{text:s,cls:'todo'};
 };
 const primary=r=>groups.get(r.shot)?.[0]===r;
+const isMarkedNew=r=>r?.group==='本轮新版';
+const hasMarkedNew=r=>groups.get(r.shot)?.some(isMarkedNew);
 function hop(step){
   if(!row()||window.txNavigationLocked?.())return;
   const main=rows.filter(primary);
@@ -92,7 +94,7 @@ for(const r of rows){
     db[r.key]={...blank(),...db[r.key],...r.decision};
 }
 let idx=0,layer='file',mode='pen',stroke=null;
-let cmp=false,cmpSource='layout',cmpPct=50,z=1,tx=0,ty=0,pan=null,filter='all';
+let cmp=false,cmpSource='layout',cmpPct=50,z=1,tx=0,ty=0,pan=null,filter=new URLSearchParams(location.search).get('view')==='new'&&rows.some(isMarkedNew)?'markedNew':'all';
 
 const row=()=>rows[idx];
 const st=r=>db[r.key]??=blank();
@@ -150,7 +152,7 @@ function filmSync(){
     el.hidden=!primary(r)&&i!==idx;
   });
   $('pg-ok').textContent=c.ok;$('pg-bad').textContent=c.bad;$('pg-todo').textContent=c.todo;
-  const fc=$('ov-filter');if(fc)for(const[k,v]of[['all',groups.size],['todo',c.todo],['ok',c.ok],['bad',c.bad]]){const b=fc.querySelector('[data-f="'+k+'"] b');if(b)b.textContent=v}
+  const fc=$('ov-filter');if(fc)for(const[k,v]of[['all',groups.size],['todo',c.todo],['ok',c.ok],['bad',c.bad],['markedNew',rows.filter(isMarkedNew).length]]){const b=fc.querySelector('[data-f="'+k+'"] b');if(b)b.textContent=v}
   window.txLightboxSync?.();
   thumbs[idx]?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
@@ -278,15 +280,21 @@ function paintRow(i){for(const f of ctlPaints[i])f()}
 const ov=$('overview'),ovbtn=$('ovbtn');
 const idDots=[];
 function imgCell(r,i,f){
-  const c=document.createElement('div');c.dataset.shot=i;
-  if(r[f]){c.className='ov-cell';c.innerHTML='<img loading="lazy" src="'+esc(thumbnail(r[f]))+'" data-original="'+esc(r[f])+'" alt=""><span class="tag">'+esc(shotOf(r).shot)+' · '+({'file':'成图',layout:'Layout',storyboard:'分镜',art:'美术'}[f])+'</span>';c.onclick=()=>goto(i,f)}
+  const c=document.createElement('div');c.dataset.shot=i;c.dataset.layer=f;
+  if(r[f]){
+    c.className='ov-cell';
+    c.innerHTML='<img loading="lazy" src="'+esc(thumbnail(r[f]))+'" data-original="'+esc(r[f])+'" alt=""><span class="tag">'+esc(shotOf(r).shot)+' · '+({'file':'成图',layout:'Layout',storyboard:'分镜',art:'美术'}[f])+'</span>';
+    if(f==='file'&&isMarkedNew(r)){const tag=document.createElement('span');tag.className='tx-new-review-badge tx-new-image';tag.textContent='本轮新版';c.append(tag);}
+    if(f==='art'&&Array.isArray(r.size)&&r.size[0]>0&&r.size[1]>0)c.style.aspectRatio=r.size[0]+' / '+r.size[1];
+    c.onclick=()=>goto(i,f);
+  }
   else{c.className='ov-cell empty';c.textContent=f==='art'?'无设计图':'待补'}
   return c;
 }
 function buildOv(){
   ov.innerHTML='';idDots.length=0;ctlPaints.forEach(a=>a.length=0);
   const fc=document.createElement('div');fc.className='ov-filter';fc.id='ov-filter';
-  for(const[k,t]of[['all','全部'],['todo','待确认'],['ok','通过'],['bad','退回']]){
+  for(const[k,t]of[['all','全部'],...(rows.some(isMarkedNew)?[['markedNew','本轮新版']]:[]),['todo','待确认'],['ok','通过'],['bad','退回']]){
     const b=document.createElement('button');b.className='fchip'+(k===filter?' active':'');b.dataset.f=k;
     b.innerHTML=t+' <b>0</b>';b.onclick=()=>{filter=k;applyFilter()};
     fc.append(b)}
@@ -304,10 +312,21 @@ function buildOv(){
       more.onclick=e=>{e.stopPropagation();if(expanded.delete(r.shot))more.textContent='展开 '+groups.get(r.shot).length+' 个版本';else {expanded.add(r.shot);more.textContent='收起历史'}applyFilter()};
       idc.append(more);
     }
+    if(isMarkedNew(r)||(primary(r)&&hasMarkedNew(r))){const tag=document.createElement('span');tag.className='tx-new-review-badge';tag.textContent=isMarkedNew(r)?'本轮新版':'有新版';idc.append(tag);}
     if(!primary(r))idc.classList.add('history-row');
     idc.onclick=()=>goto(i,'file');table.append(idc);wraps[i].push(idc);
     idDots[i]=idc.querySelector('.dot');
-    for(const[f]of layers){const c=imgCell(r,i,f);table.append(c);wraps[i].push(c)}
+    let fileImg=null,artCell=null;
+    for(const[f]of layers){
+      const c=imgCell(r,i,f);table.append(c);wraps[i].push(c);
+      if(f==='file')fileImg=c.querySelector('img');
+      if(f==='art'&&r.art)artCell=c;
+    }
+    if(fileImg&&artCell&&!artCell.style.aspectRatio){
+      const syncAr=()=>{if(fileImg.naturalWidth>0&&fileImg.naturalHeight>0)artCell.style.aspectRatio=fileImg.naturalWidth+' / '+fileImg.naturalHeight};
+      if(fileImg.complete)syncAr();
+      else fileImg.addEventListener('load',syncAr,{once:true});
+    }
     const ctl=mkCtl(r,i,false);ctl.dataset.shot=i;table.append(ctl);wraps[i].push(ctl);
     paintRow(i);
   });
@@ -324,7 +343,7 @@ function applyFilter(){
   for(const b of ov.querySelectorAll('.fchip'))b.classList.toggle('active',b.dataset.f===filter);
   (ov._wraps||[]).forEach((wrap,i)=>{
     const r=rows[i], {cls}=stateOf(r);
-    const vis=(primary(r)||expanded.has(r.shot))&&(filter==='all'||(filter==='todo'&&cls==='new')||filter===cls);
+    const vis=filter==='markedNew'?isMarkedNew(r):(primary(r)||expanded.has(r.shot))&&(filter==='all'||(filter==='todo'&&cls==='new')||filter===cls);
     if(idDots[i]){idDots[i].className='dot '+cls;idDots[i].title=stateOf(r).text}
     for(const c of wrap)c.classList.toggle('cellhide',!vis);
   });
@@ -390,6 +409,7 @@ function show(i,opts={}){
   $('counter').textContent=sh.shot+' · '+(idx+1)+'/'+rows.length;
   $('sid').textContent=sh.shot+(sh.name?' · '+sh.name:'');
   $('meta').innerHTML='';
+  if(isMarkedNew(r)){const tag=document.createElement('span');tag.className='tx-new-review-badge';tag.textContent='本轮新版';$('meta').append(tag);}
   const metaParts=[];
   if(r.version)metaParts.push(r.version);
   if(Array.isArray(r.size)&&r.size.length===2)metaParts.push(r.size[0]+'×'+r.size[1]);

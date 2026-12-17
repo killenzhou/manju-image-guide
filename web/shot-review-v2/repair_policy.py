@@ -1,8 +1,9 @@
 """One bounded render and direct handoff to human review."""
 MODEL='gpt-6.2-sol'
 REASONING='medium'
-DEFAULT_PLATFORM='antigravity'
-DEFAULT_IMAGE_MODEL=''
+DEFAULT_PLATFORM='a2e'
+DEFAULT_IMAGE_MODEL='nano-banana-3'
+DEFAULT_PAID_CAP=500
 PLANNER_BACKENDS={'proxy':'Antigravity Proxy (API)','codex':'Codex CLI (本机备用)'}
 DEFAULT_PLANNER_BACKEND='proxy'
 PLANNERS={'gpt-6.1-sol':'GPT‑6.1‑sol','gpt-6.2-sol':'GPT‑6.2‑sol','gpt-6.2-astra':'GPT‑6.2‑astra'}
@@ -43,18 +44,19 @@ def planner_choice(value=None):
 ROUTES={
     'antigravity': {'label':'Antigravity Proxy','models':[],'enabled':True,'external':False,'proxy_image':True},
     'codex': {'label':'Codex 原生 (备用)','models':['gpt-image-2.6-sunburst'],'enabled':True},
-    'a2e': {'label':'A2E 后台 API','models':['seedream-5.5','seedream-5.0-pro','gpt-image-2.6-sunburst'],'enabled':True,'external':True},
+    'a2e': {'label':'A2E 后台 API','models':['nano-banana-3','seedream-5.5','seedream-5.0-pro','gpt-image-2.6-sunburst'],'enabled':True,'external':True},
     'dreamina': {'label':'即梦原生','models':['seedream-5.5','seedream-5.0-pro'],'enabled':True,'external':True},
 }
-MODEL_LABELS={'gpt-image-2.6-sunburst':'GPT Image 2.6 Sunburst','seedream-5.5':'Seedream 5.5','seedream-5.0-pro':'Seedream 5.0 Pro'}
+MODEL_LABELS={'nano-banana-3':'Nano Banana 3 (2K)','gpt-image-2.6-sunburst':'GPT Image 2.6 Sunburst','seedream-5.5':'Seedream 5.5','seedream-5.0-pro':'Seedream 5.0 Pro'}
+
+def default_paid_cap(route):
+    return DEFAULT_PAID_CAP if ROUTES.get(route['platform'],{}).get('external') else None
 
 def paid_cap(value,route):
     if value is None:
         return None  # Existing jobs without a bound retain the manual quote gate.
     if route['platform'] in ('codex','antigravity') or type(value) is not int or not 1<=value<=10000:
         raise ValueError('请填写本次返修的积分总上限（1–10000）。')
-    if route['platform']=='a2e' and route['model']=='gpt-image-2.6-sunburst':
-        raise ValueError('A2E Sunburst 费用事后结算，暂不能用一键限额模式。')
     return value
 
 def render_route(value=None):

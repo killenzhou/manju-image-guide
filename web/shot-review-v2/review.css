@@ -34,6 +34,8 @@ header button:hover:not(:disabled),.io label:hover{background:rgba(255,255,255,.
 .tabbar-btn{padding:4px 11px;font-size:12px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
 .counter,.zoomhint{background:rgba(15,16,22,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:6px;padding:3px 10px}
 .ov-cell img,.thumb img,.tab img{object-fit:contain}
+.ov-cell[data-layer="art"]:not(.empty){aspect-ratio:21/9;display:flex;align-items:center;justify-content:center}
+.ov-cell[data-layer="art"] img{width:100%;height:100%;object-fit:contain}
 .ov-filter{background:rgba(15,16,22,.9);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);padding:8px 14px}
 .fchip{border-radius:12px;padding:3px 11px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
 .fchip.active{background:rgba(56,189,248,.18);border-color:var(--accent);color:#e0f4fe}
@@ -228,3 +230,9 @@ body.board #gradeToggle,body.board #gradePanel{display:none}
   .tab{padding:4px 6px}.tab img{display:none}.tabbar-btn{padding:3px 7px}
   .ov-table{min-width:800px}.filmstrip{height:76px}.thumb{width:92px}.thumb img{height:42px}
 }
+
+/* Current-batch visual marker, separate from the approval decision. */
+.tx-new-review-badge{display:inline-flex;align-items:center;z-index:2;width:max-content;max-width:100%;padding:2px 7px;border:1px solid #42d891;border-radius:999px;background:#123b2d;color:#a5f3c6;font-size:11px;font-weight:700;line-height:1.4;white-space:nowrap}
+.ov-cell .tx-new-image{position:absolute;right:6px;top:6px;pointer-events:none}
+#ov-filter [data-f="markedNew"]{color:#a5f3c6;border-color:#42d891}
+#ov-filter [data-f="markedNew"].active{background:#124731;color:#d6ffe4}

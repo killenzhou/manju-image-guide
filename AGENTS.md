@@ -84,6 +84,22 @@
 ## 净图资产库优先复用与公共批处理执行器
 - **净图资产库（`asset_vault/vault.py`）**：准备角色、场景、道具、特效单格净图参考前，必须先执行 `python -X utf8 asset_vault/vault.py resolve <资产:槽位...>`。返回 `FRESH` 直接调用库内净图，禁止重复翻目录量坐标与裁切；缺失（`MISSING`）或过期（`STALE_*`）时通过 `vault.py crop` / `register-file` 统一裁切清洗并入库沉淀。
 - **源图更新与版本防串味红线**：`vault.py` 每次查询实时比对资产源图指纹（`STALE_SOURCE_MODIFIED`）及是否有新 `Shading/` 升档（`STALE_SHADING_UPGRADED`），**发现更新只报警、绝不静默覆盖旧图**，由人工确认后再决定是否 `rebuild` 或升级切换（旧图自动留档 `_archive/`）。角色必须严格区分服装/伤态版本目录（如 `LuYin_Xin` vs `LuYin_DaoShangBan`），场景仅在观察方位匹配时复用（新角度新开槽位）。
+- **选角表前置与零灰模门禁**：批量出图前必须先产出 `casting_sheet.json`（逐镜锁定角色状态、机位角度槽位与核验后的场景槽位）；严禁将 Layout 灰模截帧或 `work/` 非库文件作为 `role: "character"` 输入（`tx_batch_runner.py prepare` 默认强制拦截非 `vault:` 角色参考）；当 Layout 人物衣发为白模/视口花色占位时，提示词首段必须显式写明「灰模覆写指令」强制按官方 Shading 净图还原。
 - **公共批处理执行器（`tx_batch_runner.py`）**：即梦 5.5 批量出图统一编写轻量 `batch_spec.json` 并调用 `skills/tx-layout-atmosphere/scripts/tx_batch_runner.py`（`prepare` → `upload` → `render` → `qc-board` → `publish`），自动对接 `asset_vault` 新鲜度门禁与即梦 `resourceId` 上传去重缓存，不再每批从零手写全套脚手架脚本。
 - **强制 `@资产` 内联绑定与逐镜核图红线**：调用 `tx_batch_runner.py` 时，**每镜写提示词前必须亲眼核对 Layout 实图几何/景别/人物站位与表演**，并在提示词正文使用 `{{plate}}` 与 `{{ref:...}}` 内联绑定底图及全部参考图（`render` 自动转为即梦画布 `@资产` `{{res:<rid>}}`，缺绑由脚本硬拦截），同时显式声明「场景按 `{{plate}}` 视角重投影、严禁抄参考图机位、清除 Layout 视口安全框线」。
 - **按场推进与 5–8 镜分批上限（默认串行、按需询问子 Agent 并行）**：整集/多场出图按场（及同光照子场）推进，**单批严格控制在 5–8 镜**（确保逐镜亲眼核图写死绑定与逐镜目视质检，严禁一口气盲写几十镜导致模板化与漏检）。单场超过 5–8 镜时，**默认串行分批执行，不自动启用子 Agent**；仅在镜数较多需要提速时**先询问用户**是否启用「主控定标 + 子 Agent 分批并行」——获批后由主控先锁定本场 `casting_sheet.json`、统一光色锚点与共享画布 `project_id`（新场先跑首批定标），再按每子 Agent 5–8 镜（独立 `work/<sub_batch>/`、`--workers 2~3`、总并发 ≤ 6）派发，最后主控跨批连戏合检并统一交付。
+
+<!-- cinematic-lighting-color-skills-20261204 -->
+## CG 电影级灯光与色彩技能协同规范（五套全局技能落地）
+在严格遵守《踏星》**锁原画幅、锁 Layout 构图/姿态、净图资产库防串味与 `LuYin_MasterV3` 特效总基准**前提下，出图与返修统一协同调用全局技能库中的五套灯光/色彩技能（仅作用于写实 CG 电影布光、色彩分离与部位级材质表达，禁止无源霓虹与跨装束混用）：
+- **`wuxin-film-skill`**（主控影视布光与材质映射）：执行「部位-材质映射（Material-to-Part Mapping）」，写实皮肤次表面散射、发丝分缕与服化金属做旧；遵循光线诊断原则消除正面平光与塑料皮肤，使用 **30–60° 侧主光 + 负补光（Negative Fill）+ 斜后 Kicker 轮廓光**；打斗镜用强背光穿透体积尘烟拉出空气光束；VFX 写明接触光、环境反射与衰减。
+- **`cinematic-lighting-techniques`**（冷暖分层与发光质感）：遵循有物理来源的 **≥1500K 冷暖色温差** 与 **2:1:3（主:辅:背）** 光比结构，给强高光与背光轮廓增加克制真实的光学发光溢光（Rim Bloom / Halation）；禁止脱离实景光源乱套赛博红蓝灯。
+- **`cinematography-three-point-lighting`**（分情绪光比基准）：按场次情绪定标主辅光比——喜剧/日常 `2:1–3:1`、正剧对峙 `4:1`、反派登场/悬疑/特效压暗 `8:1` 低调配强烈背光轮廓分离主体。
+- **`color-expert`**（高光与色相稳定）：保持冷暖色相干净不浑浊，强发光核心自然向白平滑过渡，防止通道过饱和溢出。
+- **`doudou-color`**（60-30-10 比例法则）：画面色彩遵循 **60% 深暗/低饱和环境压暗留白 + 30% 主光塑形骨干 + 10% 高纯特效/背光点睛**，避免全屏等亮发平。
+
+<!-- douyin-vfx-reference-20261204 -->
+## 双路线特效参考与抖音成片下载入库（Douyin_TikTok_Download_API）
+- **成片优先与来源确认**：找动态特效参考时只筛选直接展示成片结果的片段（剔除教程与参数演示）；用户未说明来源时先询问走「原 GIF 本地库方案」还是「抖音成片方案」。
+- **抖音先表后库**：抖音参考先给出可点击打开的候选列表（标明编号、建议秒段、可借用点与排除项）；用户确认编号后再调用 `skills/creative-reference-search/scripts/reference.py douyin-save`（底层复用 `tools/Douyin_TikTok_Download_API` + `skills/creative-reference-search/scripts/douyin_dl.py`）拉取无水印 MP4 并转存 `clip.mp4` / `preview.gif` / 关键帧。
+- **Cookie 与风控边界**：默认使用自动铸造的访客会话；如遇验证码或风控拦截，绝不自动绕过，由用户将浏览器抖音 Cookie 写入 `<TX_WORKSPACE>/work/douyin_cookie.txt` 后重试。

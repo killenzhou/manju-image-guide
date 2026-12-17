@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-24T17:19:10+08:00",
+  "updated_at": "2026-12-16T17:37:26+08:00",
   "assets": {
     "Character/LuYin_Xin": {
       "asset_id": "Character/LuYin_Xin",
@@ -91,6 +91,93 @@
           "sha256": "b2e9784b99bf28c77b005fe8c425d5d6f45190d6ccd859c025dc75272b262546",
           "kind": "crop",
           "updated_at": "2026-11-24T16:36:24+08:00"
+        },
+        "side_34": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_Xin\\side_34.png",
+          "rel_file": "library/Character/LuYin_Xin/side_34.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_Xin/Shading/PNG/B.png",
+          "source_asset_id": "Character/LuYin_Xin",
+          "source_sha256": "692414726b2253274332310883b70cf05aa655ce5bcfc73a198cd1e4f2b5c81a",
+          "source_size_bytes": 4376696,
+          "source_mtime_ns": 1781252829000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_Xin/Shadin/LuYin_Xin_CH_Shade.jpg",
+            "Character/LuYin_Xin/Shading/PNG/A.png",
+            "Character/LuYin_Xin/Shading/PNG/B.png",
+            "Character/LuYin_Xin/Shading/PNG/C.png",
+            "Character/LuYin_Xin/Shading/PNG/D.png",
+            "Character/LuYin_Xin/Shading/PNG/E.png",
+            "Character/LuYin_Xin/Shading/PNG/F.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐新装3/4侧面全身A-pose（黑发蓝丹宁拼皮立领夹克，无校色球）",
+          "dims": [
+            1044,
+            1600
+          ],
+          "sha256": "16c2f0bc961a76bc64e80239db8f283ae73cd263ce59e743d69baacdb0152cfc",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:26+08:00"
+        },
+        "side": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_Xin\\side.png",
+          "rel_file": "library/Character/LuYin_Xin/side.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_Xin/Shading/PNG/C.png",
+          "source_asset_id": "Character/LuYin_Xin",
+          "source_sha256": "b541234ed7e7f2a3fbf2e3523adeb2250b33e26c1c50c7bcd2a734459e86d2da",
+          "source_size_bytes": 3959549,
+          "source_mtime_ns": 1781252880000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_Xin/Shadin/LuYin_Xin_CH_Shade.jpg",
+            "Character/LuYin_Xin/Shading/PNG/A.png",
+            "Character/LuYin_Xin/Shading/PNG/B.png",
+            "Character/LuYin_Xin/Shading/PNG/C.png",
+            "Character/LuYin_Xin/Shading/PNG/D.png",
+            "Character/LuYin_Xin/Shading/PNG/E.png",
+            "Character/LuYin_Xin/Shading/PNG/F.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐新装正侧面全身A-pose（黑发蓝丹宁拼皮立领夹克，无校色球）",
+          "dims": [
+            880,
+            1600
+          ],
+          "sha256": "58a1646da8fcdf5f203e39483fab97a1a8f55ec799426cd2c6e7dc6b415e783b",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:26+08:00"
+        },
+        "face_34": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_Xin\\face_34.png",
+          "rel_file": "library/Character/LuYin_Xin/face_34.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_Xin/Shading/PNG/F.png",
+          "source_asset_id": "Character/LuYin_Xin",
+          "source_sha256": "f34974629f68a14c6c3c0abc1f59f988e0ecd8a4736debcd2dd3db82e698a6e1",
+          "source_size_bytes": 23956687,
+          "source_mtime_ns": 1782792214000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_Xin/Shadin/LuYin_Xin_CH_Shade.jpg",
+            "Character/LuYin_Xin/Shading/PNG/A.png",
+            "Character/LuYin_Xin/Shading/PNG/B.png",
+            "Character/LuYin_Xin/Shading/PNG/C.png",
+            "Character/LuYin_Xin/Shading/PNG/D.png",
+            "Character/LuYin_Xin/Shading/PNG/E.png",
+            "Character/LuYin_Xin/Shading/PNG/F.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐新装4K 3/4侧脸与立领细节",
+          "dims": [
+            1600,
+            1568
+          ],
+          "sha256": "c88fd0e1fedf2f1fd475a671f65a04a2c4b4253041d1844643740c38260e9498",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:27+08:00"
         }
       }
     },
@@ -161,6 +248,36 @@
           "sha256": "fe48abd514c4573cfd8be5131fbe36e31618ba6e953c9f7edc7677c990f69167",
           "kind": "crop",
           "updated_at": "2026-11-24T16:36:25+08:00"
+        },
+        "back": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\GeLanNi\\back.png",
+          "rel_file": "library/Character/GeLanNi/back.png",
+          "tier": "shading",
+          "source_rel": "Character/GeLanNi/Shading/GeLanNi_CH_Shade.jpg",
+          "source_asset_id": "Character/GeLanNi",
+          "source_sha256": "81f4c09704a5f4ffbe5ed09f643ff1090cb4b1caeed6ae5d18907cc9f5f8be0f",
+          "source_size_bytes": 14744131,
+          "source_mtime_ns": 1795612791000000000,
+          "known_shading_siblings": [
+            "Character/GeLanNi/Shading/GeLanNi_CH_Shade.jpg",
+            "Character/GeLanNi/Shading/PNG/GeLanNi_0000.png",
+            "Character/GeLanNi/Shading/PNG/GeLanNi_0001.png",
+            "Character/GeLanNi/Shading/PNG/GeLanNi_0002.png",
+            "Character/GeLanNi/Shading/PNG/GeLanNi_0003.png",
+            "Character/GeLanNi/Shading/PNG/GeLanNi_0004.png",
+            "Character/GeLanNi/Shading/PNG/GeLanNi_0005.png",
+            "Character/GeLanNi/Shading/PNG/GeLanNi_CH_Face.jpg"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "格兰妮背面浅金高双马尾与酒红银甲短裙长靴Shading",
+          "dims": [
+            648,
+            1065
+          ],
+          "sha256": "bbdfc9db6c8d5420c85dd7b599209ee32abfb8747ead63d0b87a25e7fa356e09",
+          "kind": "manual_override",
+          "updated_at": "2026-12-14T14:56:09+08:00"
         }
       }
     },
@@ -776,23 +893,32 @@
         "front": {
           "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\YuanZhang_KeJiYuan\\front.png",
           "rel_file": "library/Character/YuanZhang_KeJiYuan/front.png",
-          "tier": "design",
-          "source_rel": "Character/YuanZhang_KeJiYuan/Design/YuanZhang_KeJiYuan_CH.jpg",
+          "tier": "shading",
+          "source_rel": "Character/YuanZhang_KeJiYuan/Shading/PNG/YuanZhang_KeJiYuan (1).png",
           "source_asset_id": "Character/YuanZhang_KeJiYuan",
-          "source_sha256": "5b3294d4ddbc1d3d6ddedfdef39465be53ef9aa8709c9e116112406d26b55d39",
-          "source_size_bytes": 2191832,
-          "source_mtime_ns": 1793188471527416000,
-          "known_shading_siblings": [],
+          "source_sha256": "5ac9bad58e988497baeab259bfc84ead845aa48dbd7e7ff487891f4770814d60",
+          "source_size_bytes": 17294992,
+          "source_mtime_ns": 1794918728000000000,
+          "known_shading_siblings": [
+            "Character/YuanZhang_KeJiYuan/Shading/PNG/YuanZhang_KeJiYuan (1).png",
+            "Character/YuanZhang_KeJiYuan/Shading/PNG/YuanZhang_KeJiYuan (2).png",
+            "Character/YuanZhang_KeJiYuan/Shading/PNG/YuanZhang_KeJiYuan (3).png",
+            "Character/YuanZhang_KeJiYuan/Shading/PNG/YuanZhang_KeJiYuan (4).png",
+            "Character/YuanZhang_KeJiYuan/Shading/PNG/YuanZhang_KeJiYuan (5).png",
+            "Character/YuanZhang_KeJiYuan/Shading/PNG/YuanZhang_KeJiYuan (6).png",
+            "Character/YuanZhang_KeJiYuan/Shading/PNG/YuanZhang_KeJiYuan (7).png",
+            "Character/YuanZhang_KeJiYuan/Shading/YuanZhang_KeJiYuan_CH_Shade.jpg"
+          ],
           "pin_design": false,
           "status": "verified",
-          "view_desc": "科技院冯院长拄杖正面全身设计图",
+          "view_desc": "科技院冯院长白大褂绿边正面全身Shading",
           "dims": [
-            803,
-            1317
+            882,
+            1600
           ],
-          "sha256": "642dbb1adcd2b62adf3e5eb33475b25e054696ca8e7c4579640031d9bd52a061",
+          "sha256": "3d679ffe6e35af28c494ccbab2baadd2e4d44c946e32fb61795f58a97ba31497",
           "kind": "crop",
-          "updated_at": "2026-11-24T16:36:37+08:00"
+          "updated_at": "2026-12-04T15:23:39+08:00"
         }
       }
     },
@@ -1278,6 +1404,48 @@
           "sha256": "08c163ba1292af5b50b96e635867e3b8e734139f3e476aa07321dc71b82c1819",
           "kind": "crop",
           "updated_at": "2026-11-24T16:38:50+08:00"
+        },
+        "cultivation_env": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\VFX\\TianXingGong\\cultivation_env.png",
+          "rel_file": "library/VFX/TianXingGong/cultivation_env.png",
+          "tier": "design",
+          "source_rel": "其他设计/TianXingGong/Design/TianXingGong_V002.png",
+          "source_asset_id": "VFX/TianXingGong",
+          "source_sha256": "3f430c633fece31cfe0f549f04d80cc687031b3f25b2f330174c6919408e224d",
+          "source_size_bytes": 18245362,
+          "source_mtime_ns": 1793188322962682100,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "天星功宇宙深空与黑金流动星辉大地环境",
+          "dims": [
+            1600,
+            576
+          ],
+          "sha256": "aa9e4adfad9e61c36f1bbdd2d667f7e66fdd24685ad0005515808cfc2120b37e",
+          "kind": "crop",
+          "updated_at": "2026-12-04T16:22:27+08:00"
+        },
+        "star2_orbit": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\VFX\\TianXingGong\\star2_orbit.png",
+          "rel_file": "library/VFX/TianXingGong/star2_orbit.png",
+          "tier": "approved_anchor",
+          "source_rel": "其他设计/TianXingGong/Design/TianXingGong_V002.png",
+          "source_asset_id": "VFX/TianXingGong",
+          "source_sha256": "3f430c633fece31cfe0f549f04d80cc687031b3f25b2f330174c6919408e224d",
+          "source_size_bytes": 18245362,
+          "source_mtime_ns": 1793188322962682100,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "天星功探境二星双星运转星轨参考",
+          "dims": [
+            1376,
+            768
+          ],
+          "sha256": "6d1ae5c9a76785a78da141a010d33dd80f083967512a011cec7138cac24f1209",
+          "kind": "approved_anchor",
+          "updated_at": "2026-12-04T16:22:28+08:00"
         }
       }
     },
@@ -1916,6 +2084,1807 @@
           "sha256": "03af5e9ac483c3b2b600f4b03ae99b19c2530ef93a86dae1fac0bf8286f06ede",
           "kind": "crop",
           "updated_at": "2026-11-24T17:19:09+08:00"
+        }
+      }
+    },
+    "Character/LuLuMeiBiSi": {
+      "asset_id": "Character/LuLuMeiBiSi",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuLuMeiBiSi\\front.png",
+          "rel_file": "library/Character/LuLuMeiBiSi/front.png",
+          "tier": "design",
+          "source_rel": "Character/LuLuMeiBiSi/Design/LuLuMeiBiSi.jpg",
+          "source_asset_id": "Character/LuLuMeiBiSi",
+          "source_sha256": "00f6574a85a1ee683b87bb78c2d28fe1238f6ba97fe14c9016f309ff222c2050",
+          "source_size_bytes": 14346902,
+          "source_mtime_ns": 1791512394000000000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "角色展示全身主视角，仅用于身份和衣装",
+          "dims": [
+            903,
+            1600
+          ],
+          "sha256": "41ae589235d4e8f79e54297cf12348cce933f18d0d78d23781e2da3c80c89e56",
+          "kind": "crop",
+          "updated_at": "2026-12-02T10:27:34+08:00"
+        }
+      }
+    },
+    "Character/XiaLuo": {
+      "asset_id": "Character/XiaLuo",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\XiaLuo\\front.png",
+          "rel_file": "library/Character/XiaLuo/front.png",
+          "tier": "design",
+          "source_rel": "Character/XiaLuo/Design/XiaLuo.jpg",
+          "source_asset_id": "Character/XiaLuo",
+          "source_sha256": "49aadd1a8f66f97ef20705089e730ae8841087bb4f07fbed9d3ecf6b40585a9e",
+          "source_size_bytes": 12964482,
+          "source_mtime_ns": 1795165046000000000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "角色展示三分之四全身主视角，仅用于身份和衣装",
+          "dims": [
+            729,
+            1600
+          ],
+          "sha256": "a583deb7404a55a6ad5b01d41642b1281eb3c92a83014b1c26dbd3be155e8a36",
+          "kind": "crop",
+          "updated_at": "2026-12-02T10:27:35+08:00"
+        }
+      }
+    },
+    "Character/LuYin_ZiShanWang": {
+      "asset_id": "Character/LuYin_ZiShanWang",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_ZiShanWang\\front.png",
+          "rel_file": "library/Character/LuYin_ZiShanWang/front.png",
+          "tier": "design",
+          "source_rel": "Character/LuYin_ZiShanWang/Design/LuYin_ZiShanWang.jpg",
+          "source_asset_id": "Character/LuYin_ZiShanWang",
+          "source_sha256": "7b51d5d17f6cb51030f1c3d6cb1a45256550b76a8439ec1001df1f1fcc3c18e4",
+          "source_size_bytes": 3298135,
+          "source_mtime_ns": 1789997263000000000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "外观身份参考，不锁动作构图",
+          "dims": [
+            1120,
+            1500
+          ],
+          "sha256": "6afafa5aec52a83c19fa4a2103378fa52a6d1a1d6817a2b29b514e3d255981fc",
+          "kind": "crop",
+          "updated_at": "2026-12-02T10:32:16+08:00"
+        }
+      }
+    },
+    "Character/RongYanXiYi": {
+      "asset_id": "Character/RongYanXiYi",
+      "slots": {
+        "combat-form": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\RongYanXiYi\\combat-form.png",
+          "rel_file": "library/Character/RongYanXiYi/combat-form.png",
+          "tier": "design",
+          "source_rel": "Character/RongYanXiYi/Design/RongYanXiYi.jpg",
+          "source_asset_id": "Character/RongYanXiYi",
+          "source_sha256": "c6761a6742ac26e2d6405d7ba07e1d9212612f870168afc243804a13594f8c0a",
+          "source_size_bytes": 15894253,
+          "source_mtime_ns": 1793167778000000000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "外观身份参考，不锁动作构图",
+          "dims": [
+            1500,
+            995
+          ],
+          "sha256": "4ac62e4a221d17d9ef7469d4f2e02bfaae89ac7d7f3eb683cddde1042bef000a",
+          "kind": "crop",
+          "updated_at": "2026-12-02T10:32:17+08:00"
+        }
+      }
+    },
+    "Character/DaXuWangLong": {
+      "asset_id": "Character/DaXuWangLong",
+      "slots": {
+        "combat-form": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\DaXuWangLong\\combat-form.png",
+          "rel_file": "library/Character/DaXuWangLong/combat-form.png",
+          "tier": "design",
+          "source_rel": "Character/DaXuWangLong/Design/DaXuWangLong_CH.jpg",
+          "source_asset_id": "Character/DaXuWangLong",
+          "source_sha256": "10773bd43ebdffbab8a68aa2747aab02a7d225f1ef1c784ae27ae0f94ce2cc29",
+          "source_size_bytes": 31689219,
+          "source_mtime_ns": 1795510486000000000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "外观身份参考，不锁动作构图",
+          "dims": [
+            1500,
+            818
+          ],
+          "sha256": "7eab7c487b4d70b737d56767c9d78e5d2f2e4fea211701946697de7181bfd4f0",
+          "kind": "crop",
+          "updated_at": "2026-12-02T10:32:18+08:00"
+        }
+      }
+    },
+    "Character/XiuZi": {
+      "asset_id": "Character/XiuZi",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\XiuZi\\front.png",
+          "rel_file": "library/Character/XiuZi/front.png",
+          "tier": "design",
+          "source_rel": "Character/XiuZi/Design/XiuZi.jpg",
+          "source_asset_id": "Character/XiuZi",
+          "source_sha256": "9afae61a6ba9ac43120ae68e2eb0e1d3097cbf1acdd6e3e535609080a4305115",
+          "source_size_bytes": 13936070,
+          "source_mtime_ns": 1794277687000000000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "外观身份参考，不锁动作构图",
+          "dims": [
+            758,
+            1500
+          ],
+          "sha256": "512667fffb0e4f8accb5d4b85711ee3d6f58e02593e02342cc86a5424489d054",
+          "kind": "crop",
+          "updated_at": "2026-12-02T10:32:19+08:00"
+        }
+      }
+    },
+    "VFX/TianShouZhua_LuYin": {
+      "asset_id": "VFX/TianShouZhua_LuYin",
+      "slots": {
+        "beast": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\VFX\\TianShouZhua_LuYin\\beast.png",
+          "rel_file": "library/VFX/TianShouZhua_LuYin/beast.png",
+          "tier": "design",
+          "source_rel": "其他设计/TianShouZhua_LuYin/Design/TianShouZhua_LuYin.jpg",
+          "source_asset_id": "VFX/TianShouZhua_LuYin",
+          "source_sha256": "09533c38e56de231990ed4fc86bf9f5d1b9368de62e4c5653ad08f624763c5c0",
+          "source_size_bytes": 3973924,
+          "source_mtime_ns": 1793188423980089900,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "draft",
+          "view_desc": "玄虎侧扑、紫蓝丝纹与暗条纹",
+          "dims": [
+            1600,
+            661
+          ],
+          "sha256": "300add0f34ef27e6c46951e5f5f9fd255edc937708b7776516f3da8d6556af83",
+          "kind": "crop",
+          "updated_at": "2026-12-02T15:03:02+08:00"
+        }
+      }
+    },
+    "VFX/TianShouZhua_LaSi": {
+      "asset_id": "VFX/TianShouZhua_LaSi",
+      "slots": {
+        "beast": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\VFX\\TianShouZhua_LaSi\\beast.png",
+          "rel_file": "library/VFX/TianShouZhua_LaSi/beast.png",
+          "tier": "design",
+          "source_rel": "其他设计/TianShouZhua_LaSi/Design/TianShouZhua_LaSi.png",
+          "source_asset_id": "VFX/TianShouZhua_LaSi",
+          "source_sha256": "06fba5fdd1e947fead0f3f811db8d8982425724e730f7669d468349eb3f91bf2",
+          "source_size_bytes": 24040815,
+          "source_mtime_ns": 1793188336126115700,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "draft",
+          "view_desc": "金狮正前侧扑、鬃丝与并行爪痕",
+          "dims": [
+            1600,
+            612
+          ],
+          "sha256": "94a3a36a5493954a3e986a5c5e4e40d037296575c14b43fee7bd03e8a23c0e94",
+          "kind": "crop",
+          "updated_at": "2026-12-02T15:03:02+08:00"
+        }
+      }
+    },
+    "Character/LiuShaoGe": {
+      "asset_id": "Character/LiuShaoGe",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LiuShaoGe\\front.png",
+          "rel_file": "library/Character/LiuShaoGe/front.png",
+          "tier": "design",
+          "source_rel": "Character/LiuShaoGe/Design/LiuShaoGe_CH.jpg",
+          "source_asset_id": "Character/LiuShaoGe",
+          "source_sha256": "83cb54674cd677ca86c1809ed12231bf82825fdc31e64d9c79dc00a785a06e13",
+          "source_size_bytes": 2267939,
+          "source_mtime_ns": 1793188562765596300,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "刘少歌白袍长发正面全身设计图",
+          "dims": [
+            655,
+            966
+          ],
+          "sha256": "43c3c260f7dc8fc9cb4103d21ac91ae0071e0e25c16a49c7dc477295732878e0",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:39+08:00"
+        },
+        "back": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LiuShaoGe\\back.png",
+          "rel_file": "library/Character/LiuShaoGe/back.png",
+          "tier": "design",
+          "source_rel": "Character/LiuShaoGe/Design/LiuShaoGe_CH.jpg",
+          "source_asset_id": "Character/LiuShaoGe",
+          "source_sha256": "83cb54674cd677ca86c1809ed12231bf82825fdc31e64d9c79dc00a785a06e13",
+          "source_size_bytes": 2267939,
+          "source_mtime_ns": 1793188562765596300,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "刘少歌白袍长发背面全身设计图",
+          "dims": [
+            696,
+            966
+          ],
+          "sha256": "50628b034cd16a9c8d98d165a3472039f81f4ae1519f567bea715d8a5d19258f",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:40+08:00"
+        },
+        "face": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LiuShaoGe\\face.png",
+          "rel_file": "library/Character/LiuShaoGe/face.png",
+          "tier": "shading",
+          "source_rel": "Character/LiuShaoGe/Shading/PNG/LiuShaoGe_CH_Face.jpg",
+          "source_asset_id": "Character/LiuShaoGe",
+          "source_sha256": "f55ac7e8f04a98ccb5c2170554e497cd3e4790b072d827076b77c21e1d794d60",
+          "source_size_bytes": 1483398,
+          "source_mtime_ns": 1782712449000000000,
+          "known_shading_siblings": [
+            "Character/LiuShaoGe/Shading/PNG/LiuShaoGe_CH_Face.jpg"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "刘少歌正面面部Shading特写（去顶部文字）",
+          "dims": [
+            1522,
+            1600
+          ],
+          "sha256": "404876fd0b034177137ad9aa5779ddbf4860750a2384c478665f6eb7ad3de89f",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:40+08:00"
+        }
+      }
+    },
+    "Character/QingYu": {
+      "asset_id": "Character/QingYu",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\QingYu\\front.png",
+          "rel_file": "library/Character/QingYu/front.png",
+          "tier": "design",
+          "source_rel": "Character/QingYu/Design/QingYu_CH.jpg",
+          "source_asset_id": "Character/QingYu",
+          "source_sha256": "b775b5b829b84e3691ad86742dae7e8b9ade502ae063ef9a13cbc1cdc468f2e5",
+          "source_size_bytes": 2564928,
+          "source_mtime_ns": 1793188560550765100,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "青宇白发金冠深衣正面全身设计图",
+          "dims": [
+            696,
+            988
+          ],
+          "sha256": "f7e91b762328dc1d214b597a54ab58f56e2237e276a9031fafb1a5b7f71fe4d3",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:40+08:00"
+        },
+        "face": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\QingYu\\face.png",
+          "rel_file": "library/Character/QingYu/face.png",
+          "tier": "shading",
+          "source_rel": "Character/QingYu/Shading/PNG/QingYu_CH_Face.jpg",
+          "source_asset_id": "Character/QingYu",
+          "source_sha256": "2edfb98ab06986f4aec53ac1e26d29a4796a3b1545de3737222e97bb7fd56720",
+          "source_size_bytes": 2409206,
+          "source_mtime_ns": 1793188557057922500,
+          "known_shading_siblings": [
+            "Character/QingYu/Shading/PNG/QingYu_CH_Face.jpg"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "青宇白发金冠正面面部Shading特写",
+          "dims": [
+            1600,
+            1407
+          ],
+          "sha256": "c08fcca46621c531945a721e7b50373206f059cf42a5e0e23de91d16ceb167c4",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:41+08:00"
+        }
+      }
+    },
+    "Character/LaSe": {
+      "asset_id": "Character/LaSe",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LaSe\\front.png",
+          "rel_file": "library/Character/LaSe/front.png",
+          "tier": "design",
+          "source_rel": "Character/LaSe/Design/LaSe_CH.jpg",
+          "source_asset_id": "Character/LaSe",
+          "source_sha256": "7fe5efb73e147ec2633c6180ed37f002499af12fda071e773a00a77c1cc45ca4",
+          "source_size_bytes": 2321278,
+          "source_mtime_ns": 1793188457687001800,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "拉瑟蓝甲战士正面全身设计图",
+          "dims": [
+            656,
+            1085
+          ],
+          "sha256": "6a10f4df9ee554983c42793f44dc916843ba57f309f66bf3904ecd87b56540c2",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:41+08:00"
+        }
+      }
+    },
+    "Character/ShouHuaRen_YeGe": {
+      "asset_id": "Character/ShouHuaRen_YeGe",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\ShouHuaRen_YeGe\\front.png",
+          "rel_file": "library/Character/ShouHuaRen_YeGe/front.png",
+          "tier": "shading",
+          "source_rel": "Character/ShouHuaRen_YeGe/Shading/ShouHuaRen_YeGe_CH_Shade.JPG",
+          "source_asset_id": "Character/ShouHuaRen_YeGe",
+          "source_sha256": "686296c29ab14edb37c95e04ff5103e44fb08cc49d5bcb09717e106bd5567ed5",
+          "source_size_bytes": 69305014,
+          "source_mtime_ns": 1793353960000000000,
+          "known_shading_siblings": [
+            "Character/ShouHuaRen_YeGe/Shading/ShouHuaRen_YeGe_CH_Shade.JPG"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "兽化人也戈红褐护甲正面全身Shading",
+          "dims": [
+            998,
+            1600
+          ],
+          "sha256": "0bc2d80cd5e19e6004a8197a27b72c896fe57f9e4e1180849cddc4d7a0db54f6",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:43+08:00"
+        }
+      }
+    },
+    "Character/ShouHuaRen_NvHai": {
+      "asset_id": "Character/ShouHuaRen_NvHai",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\ShouHuaRen_NvHai\\front.png",
+          "rel_file": "library/Character/ShouHuaRen_NvHai/front.png",
+          "tier": "shading",
+          "source_rel": "Character/ShouHuaRen_NvHai/Shading/ShouHuaRen_NvHai_CH_Shade.jpg",
+          "source_asset_id": "Character/ShouHuaRen_NvHai",
+          "source_sha256": "c0c506eb022fc9a2e8139654edc1ba17f778a42eb8a8338383fbddee8f95914a",
+          "source_size_bytes": 66354321,
+          "source_mtime_ns": 1793351982000000000,
+          "known_shading_siblings": [
+            "Character/ShouHuaRen_NvHai/Shading/ShouHuaRen_NvHai_CH_Shade.jpg"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "兽化人女孩红褐护甲正面全身Shading",
+          "dims": [
+            998,
+            1600
+          ],
+          "sha256": "5c0b72903f4f5682877ffe673be7ae2377c12168fa1bd2ff26942c6d633613da",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:44+08:00"
+        }
+      }
+    },
+    "Character/BaLaLuo": {
+      "asset_id": "Character/BaLaLuo",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\BaLaLuo\\front.png",
+          "rel_file": "library/Character/BaLaLuo/front.png",
+          "tier": "shading",
+          "source_rel": "Character/BaLaLuo/Shading/BaLaLuo_CH_Shade.jpg",
+          "source_asset_id": "Character/BaLaLuo",
+          "source_sha256": "4b32512d5253264dfd497f97f143ceb301f3d6068822e8ede73db7218cb8b466",
+          "source_size_bytes": 27291935,
+          "source_mtime_ns": 1794920608000000000,
+          "known_shading_siblings": [
+            "Character/BaLaLuo/Shading/BaLaLuo_CH_Shade.jpg",
+            "Character/BaLaLuo/Shading/PNG/BaLaLuo (1).jpeg",
+            "Character/BaLaLuo/Shading/PNG/BaLaLuo (2).jpeg",
+            "Character/BaLaLuo/Shading/PNG/BaLaLuo (3).jpeg",
+            "Character/BaLaLuo/Shading/PNG/BaLaLuo (4).jpeg",
+            "Character/BaLaLuo/Shading/PNG/BaLaLuo (5).jpeg",
+            "Character/BaLaLuo/Shading/PNG/BaLaLuo (6).jpeg"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "巴拉罗青绿藤甲绿发正面全身Shading",
+          "dims": [
+            1341,
+            1600
+          ],
+          "sha256": "6ba2f1a3bef26bacd61e35316d61b94d91b6ffe06d992cbbbf05fe361b71d257",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:45+08:00"
+        }
+      }
+    },
+    "Character/GuLeiSi": {
+      "asset_id": "Character/GuLeiSi",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\GuLeiSi\\front.png",
+          "rel_file": "library/Character/GuLeiSi/front.png",
+          "tier": "design",
+          "source_rel": "Character/GuLeiSi/Design/GuLeiSi_CH.jpg",
+          "source_asset_id": "Character/GuLeiSi",
+          "source_sha256": "a49e639cd7decef126c2f157a9d0f6e7aeab75d04dccd60dc410cfd1b36f6f7a",
+          "source_size_bytes": 2593952,
+          "source_mtime_ns": 1793188561465197500,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "古蕾斯红紫紧身甲持能量弩立姿设计图",
+          "dims": [
+            656,
+            1102
+          ],
+          "sha256": "3fc6a05250a063dac54410b3182fb853aa43b7706ed152674497084d12bd79f5",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:46+08:00"
+        },
+        "face": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\GuLeiSi\\face.png",
+          "rel_file": "library/Character/GuLeiSi/face.png",
+          "tier": "design",
+          "source_rel": "Character/GuLeiSi/Design/GuLeiSi_CH.jpg",
+          "source_asset_id": "Character/GuLeiSi",
+          "source_sha256": "a49e639cd7decef126c2f157a9d0f6e7aeab75d04dccd60dc410cfd1b36f6f7a",
+          "source_size_bytes": 2593952,
+          "source_mtime_ns": 1793188561465197500,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "古蕾斯正面红发面部设计特写",
+          "dims": [
+            573,
+            413
+          ],
+          "sha256": "e524ddb20a1ac5b34917c1e3bf0e097312307380c70222f4790363afd805ea02",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:46+08:00"
+        },
+        "front_v2": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\GuLeiSi\\front_v2.png",
+          "rel_file": "library/Character/GuLeiSi/front_v2.png",
+          "tier": "design",
+          "source_rel": "Character/GuLeiSi/Design/GuLeiSi_CH.jpg",
+          "source_asset_id": "Character/GuLeiSi",
+          "source_sha256": "15b571ff252a85e5b0e732b93c73da8699370da744d7db227683778c89c62c3a",
+          "source_size_bytes": 8195969,
+          "source_mtime_ns": 1796973859000000000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "古蕾斯3D正面全身A-pose净图（齐颈火红短碎发+黑紫金镂空战衣+长靴，无刻度文字及杂边）",
+          "dims": [
+            895,
+            1600
+          ],
+          "sha256": "2c3a3fe28ba3166023e79450817d5b98e78d15d5e83860fa7139c56639d4a9f3",
+          "kind": "crop",
+          "updated_at": "2026-12-16T17:37:25+08:00"
+        },
+        "face_v2": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\GuLeiSi\\face_v2.png",
+          "rel_file": "library/Character/GuLeiSi/face_v2.png",
+          "tier": "design",
+          "source_rel": "Character/GuLeiSi/Design/GuLeiSi_CH.jpg",
+          "source_asset_id": "Character/GuLeiSi",
+          "source_sha256": "15b571ff252a85e5b0e732b93c73da8699370da744d7db227683778c89c62c3a",
+          "source_size_bytes": 8195969,
+          "source_mtime_ns": 1796973859000000000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "古蕾斯正面肖像特写净图（齐颈火红短碎卷发+成年御姐骨相+左冰蓝右绯红异瞳）",
+          "dims": [
+            1144,
+            1139
+          ],
+          "sha256": "e0f534a0669698538c9cd6280fc2b2692a9cd301ae0954ccf0245bcd39755115",
+          "kind": "crop",
+          "updated_at": "2026-12-16T17:37:26+08:00"
+        },
+        "weapon_v2": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\GuLeiSi\\weapon_v2.png",
+          "rel_file": "library/Character/GuLeiSi/weapon_v2.png",
+          "tier": "design",
+          "source_rel": "Character/GuLeiSi/Design/GuLeiSi_CH.jpg",
+          "source_asset_id": "Character/GuLeiSi",
+          "source_sha256": "15b571ff252a85e5b0e732b93c73da8699370da744d7db227683778c89c62c3a",
+          "source_size_bytes": 8195969,
+          "source_mtime_ns": 1796973859000000000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "古蕾斯粉紫色科幻能量手弩材质净图（无红字标题）",
+          "dims": [
+            1600,
+            401
+          ],
+          "sha256": "040913aa97e36220ac7e641bcc3166227e9438cd352d339eebc8a3134fba2757",
+          "kind": "crop",
+          "updated_at": "2026-12-16T17:37:26+08:00"
+        }
+      }
+    },
+    "Character/LuYin_TengManChanRao": {
+      "asset_id": "Character/LuYin_TengManChanRao",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_TengManChanRao\\front.png",
+          "rel_file": "library/Character/LuYin_TengManChanRao/front.png",
+          "tier": "design",
+          "source_rel": "Character/LuYin_TengManChanRao/Design/LuYin_TengManChanRao_CH.jpg",
+          "source_asset_id": "Character/LuYin_TengManChanRao",
+          "source_sha256": "2065816690bd23758f14e8f66cde9093c60975229b0338e8c0dfc08cfbffcc11",
+          "source_size_bytes": 2528540,
+          "source_mtime_ns": 1793188431775581100,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "陆隐被巴拉罗尖刺藤蔓缠绕设计图",
+          "dims": [
+            1065,
+            1050
+          ],
+          "sha256": "2829d1e453ad25e40abe60bdca361cc1a374fafcf65f69d3dcd5f915e88f89eb",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:46+08:00"
+        }
+      }
+    },
+    "Character/LuYin_DaoShangBan": {
+      "asset_id": "Character/LuYin_DaoShangBan",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_DaoShangBan\\front.png",
+          "rel_file": "library/Character/LuYin_DaoShangBan/front.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_DaoShangBan/Shading/PNG/01.png",
+          "source_asset_id": "Character/LuYin_DaoShangBan",
+          "source_sha256": "e3e50f1c1d61bebc99e30fc45769860338aa67237c0f09e7eb9605a5f68f9b89",
+          "source_size_bytes": 16935196,
+          "source_mtime_ns": 1793276063000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_DaoShangBan/Shading/LuYin_DaoShangBan_Shade.jpg",
+            "Character/LuYin_DaoShangBan/Shading/PNG/0000.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/001.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/002.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/003.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/004.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/01.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/02.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/03.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐刀伤版正面4K全身（黑发蓝丹宁左胸肋划破渗血，无校色球）",
+          "dims": [
+            1045,
+            1600
+          ],
+          "sha256": "839306f73c9bd85f92390b3fe66d454a75db4d206885f1837416a0029a03179e",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:27+08:00"
+        },
+        "upper_front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_DaoShangBan\\upper_front.png",
+          "rel_file": "library/Character/LuYin_DaoShangBan/upper_front.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_DaoShangBan/Shading/PNG/001.png",
+          "source_asset_id": "Character/LuYin_DaoShangBan",
+          "source_sha256": "f718aa30fe9da4bc3ed541f5be03f6d029cbcdae177dc2dd40ebed2cb485df91",
+          "source_size_bytes": 24401529,
+          "source_mtime_ns": 1793276327000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_DaoShangBan/Shading/LuYin_DaoShangBan_Shade.jpg",
+            "Character/LuYin_DaoShangBan/Shading/PNG/0000.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/001.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/002.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/003.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/004.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/01.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/02.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/03.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐刀伤版上半身正面4K（兼容slot，同001.png）",
+          "dims": [
+            1600,
+            1568
+          ],
+          "sha256": "3f486bccbfe015a73083b2f1dcf8ed750efa36c46f1c15e503fe6f22bafa3cd6",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:30+08:00"
+        },
+        "side_34": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_DaoShangBan\\side_34.png",
+          "rel_file": "library/Character/LuYin_DaoShangBan/side_34.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_DaoShangBan/Shading/PNG/02.png",
+          "source_asset_id": "Character/LuYin_DaoShangBan",
+          "source_sha256": "c6fc9bb5a84fa17a3d10fda199398d0174661530710ec4f291cb1361a9d1ed41",
+          "source_size_bytes": 16569571,
+          "source_mtime_ns": 1793276570000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_DaoShangBan/Shading/LuYin_DaoShangBan_Shade.jpg",
+            "Character/LuYin_DaoShangBan/Shading/PNG/0000.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/001.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/002.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/003.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/004.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/01.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/02.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/03.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐刀伤版3/4侧面4K全身（左胸肩背血迹清晰，无校色球）",
+          "dims": [
+            1045,
+            1600
+          ],
+          "sha256": "08646468e766dcb6bf9fcf1d1ecafb4cb69753fd388f12fbf988c91129d9375b",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:28+08:00"
+        },
+        "side": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_DaoShangBan\\side.png",
+          "rel_file": "library/Character/LuYin_DaoShangBan/side.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_DaoShangBan/Shading/PNG/03.png",
+          "source_asset_id": "Character/LuYin_DaoShangBan",
+          "source_sha256": "fbf35935d2d8f0e6a672e46ec9de3b403b9d8e0121587243901eb07d1b9babcd",
+          "source_size_bytes": 15210551,
+          "source_mtime_ns": 1793276851000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_DaoShangBan/Shading/LuYin_DaoShangBan_Shade.jpg",
+            "Character/LuYin_DaoShangBan/Shading/PNG/0000.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/001.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/002.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/003.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/004.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/01.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/02.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/03.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐刀伤版正侧面4K全身（无校色球）",
+          "dims": [
+            882,
+            1600
+          ],
+          "sha256": "af5f06c217c28ed42c460ce331a433204e3039cf2c17df1b51aef37c24441bd7",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:28+08:00"
+        },
+        "back": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_DaoShangBan\\back.png",
+          "rel_file": "library/Character/LuYin_DaoShangBan/back.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_DaoShangBan/Shading/PNG/0000.png",
+          "source_asset_id": "Character/LuYin_DaoShangBan",
+          "source_sha256": "a4c9ce83853697e4e91038bbd3d7bcbb1ec8b8d3c881515c7783a2d80d7a3579",
+          "source_size_bytes": 16785961,
+          "source_mtime_ns": 1793277250000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_DaoShangBan/Shading/LuYin_DaoShangBan_Shade.jpg",
+            "Character/LuYin_DaoShangBan/Shading/PNG/0000.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/001.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/002.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/003.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/004.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/01.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/02.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/03.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐刀伤版背面4K全身（左肩背破损血渍+背部白色骷髅图腾，无校色球）",
+          "dims": [
+            1045,
+            1600
+          ],
+          "sha256": "c0643f173efcb41d5eb7a256eb723dd28f87dcf3bc3960942c3396a74955ff9e",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:29+08:00"
+        },
+        "face": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_DaoShangBan\\face.png",
+          "rel_file": "library/Character/LuYin_DaoShangBan/face.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_DaoShangBan/Shading/PNG/001.png",
+          "source_asset_id": "Character/LuYin_DaoShangBan",
+          "source_sha256": "f718aa30fe9da4bc3ed541f5be03f6d029cbcdae177dc2dd40ebed2cb485df91",
+          "source_size_bytes": 24401529,
+          "source_mtime_ns": 1793276327000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_DaoShangBan/Shading/LuYin_DaoShangBan_Shade.jpg",
+            "Character/LuYin_DaoShangBan/Shading/PNG/0000.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/001.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/002.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/003.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/004.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/01.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/02.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/03.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐刀伤版正面4K面部与左胸渗血领口",
+          "dims": [
+            1600,
+            1568
+          ],
+          "sha256": "3f486bccbfe015a73083b2f1dcf8ed750efa36c46f1c15e503fe6f22bafa3cd6",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:29+08:00"
+        },
+        "face_34": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_DaoShangBan\\face_34.png",
+          "rel_file": "library/Character/LuYin_DaoShangBan/face_34.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_DaoShangBan/Shading/PNG/002.png",
+          "source_asset_id": "Character/LuYin_DaoShangBan",
+          "source_sha256": "09b99fb7e3a6cd99982b3b153679cb6f611d5f2d734abf30de14591f9bfbec01",
+          "source_size_bytes": 23551456,
+          "source_mtime_ns": 1793276612000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_DaoShangBan/Shading/LuYin_DaoShangBan_Shade.jpg",
+            "Character/LuYin_DaoShangBan/Shading/PNG/0000.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/001.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/002.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/003.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/004.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/01.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/02.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/03.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐刀伤版3/4侧脸与左胸伤口4K",
+          "dims": [
+            1600,
+            1568
+          ],
+          "sha256": "19ac80d1a8f1ca178da892c72b99463617a96449c321438271cfaf3a2173ec76",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:31+08:00"
+        },
+        "face_side": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_DaoShangBan\\face_side.png",
+          "rel_file": "library/Character/LuYin_DaoShangBan/face_side.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_DaoShangBan/Shading/PNG/003.png",
+          "source_asset_id": "Character/LuYin_DaoShangBan",
+          "source_sha256": "80f553d4af79271ee433b7640caca0a8f9e0751df5004a37f00adbe08f347267",
+          "source_size_bytes": 20405210,
+          "source_mtime_ns": 1793276898000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_DaoShangBan/Shading/LuYin_DaoShangBan_Shade.jpg",
+            "Character/LuYin_DaoShangBan/Shading/PNG/0000.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/001.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/002.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/003.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/004.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/01.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/02.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/03.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐刀伤版正侧面头部与衣领4K",
+          "dims": [
+            1600,
+            1568
+          ],
+          "sha256": "227b87ff5a634d1c9d2c5d48e1e2b96cff601c48fdfefed1702144bc5a1c01e8",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:32+08:00"
+        },
+        "upper_back": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_DaoShangBan\\upper_back.png",
+          "rel_file": "library/Character/LuYin_DaoShangBan/upper_back.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_DaoShangBan/Shading/PNG/004.png",
+          "source_asset_id": "Character/LuYin_DaoShangBan",
+          "source_sha256": "47e10a4bbc8317035b63e96249a46e7d2b98c121022383c1ac9d57c1e1d05470",
+          "source_size_bytes": 24985826,
+          "source_mtime_ns": 1793277487000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_DaoShangBan/Shading/LuYin_DaoShangBan_Shade.jpg",
+            "Character/LuYin_DaoShangBan/Shading/PNG/0000.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/001.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/002.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/003.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/004.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/01.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/02.png",
+            "Character/LuYin_DaoShangBan/Shading/PNG/03.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐刀伤版上半身后背4K（左背刀伤血渍+白色骷髅图腾）",
+          "dims": [
+            1600,
+            1568
+          ],
+          "sha256": "27fad4dc6bc9d87a5c5a6ccc115c52a0d924f0fbeb017a47968a28eef81a8185",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:32+08:00"
+        }
+      }
+    },
+    "Scence/DiXiaKeJiYuan_DianTi_Wai": {
+      "asset_id": "Scence/DiXiaKeJiYuan_DianTi_Wai",
+      "slots": {
+        "seed_vault": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\DiXiaKeJiYuan_DianTi_Wai\\seed_vault.png",
+          "rel_file": "library/Scence/DiXiaKeJiYuan_DianTi_Wai/seed_vault.png",
+          "tier": "shading",
+          "source_rel": "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/HighresScreenshot00003.png",
+          "source_asset_id": "Scence/DiXiaKeJiYuan_DianTi_Wai",
+          "source_sha256": "24afe6a631463920db1cbde7a23349e5ce50884a073b43718d9cfeac167acaa9",
+          "source_size_bytes": 11348349,
+          "source_mtime_ns": 1787993510000000000,
+          "known_shading_siblings": [
+            "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/HighresScreenshot00002.png",
+            "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/HighresScreenshot00003.png",
+            "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/ScreenShot00002.png",
+            "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/ScreenShot00003.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "地下科技院种子罐阵与冷光通道Shading截图",
+          "dims": [
+            1920,
+            1008
+          ],
+          "sha256": "46bfb224cd2104d888b1426fc527fdb2665f9ca49c3d94d32e007b5e1079ad78",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:49+08:00"
+        },
+        "jar_closeup": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\DiXiaKeJiYuan_DianTi_Wai\\jar_closeup.png",
+          "rel_file": "library/Scence/DiXiaKeJiYuan_DianTi_Wai/jar_closeup.png",
+          "tier": "shading",
+          "source_rel": "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/ScreenShot00002.png",
+          "source_asset_id": "Scence/DiXiaKeJiYuan_DianTi_Wai",
+          "source_sha256": "771729a2dff9b5b81a8c10f32a88e8b35d66cec78c4c9390333efba5d91a9420",
+          "source_size_bytes": 3574336,
+          "source_mtime_ns": 1787994462000000000,
+          "known_shading_siblings": [
+            "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/HighresScreenshot00002.png",
+            "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/HighresScreenshot00003.png",
+            "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/ScreenShot00002.png",
+            "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/ScreenShot00003.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "漆黑地下种子库发光玻璃罐氛围近景",
+          "dims": [
+            1920,
+            1008
+          ],
+          "sha256": "92393989877bd9eddf2d87a47497e7a027a8674c9fffed37a0a71a239499516f",
+          "kind": "crop",
+          "updated_at": "2026-12-04T16:22:26+08:00"
+        },
+        "jar_closeup_b": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\DiXiaKeJiYuan_DianTi_Wai\\jar_closeup_b.png",
+          "rel_file": "library/Scence/DiXiaKeJiYuan_DianTi_Wai/jar_closeup_b.png",
+          "tier": "shading",
+          "source_rel": "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/ScreenShot00003.png",
+          "source_asset_id": "Scence/DiXiaKeJiYuan_DianTi_Wai",
+          "source_sha256": "29a2c4a26b24dbb64cfc1427f77d3b0cd3b999d2eb2c5524a919ebf7c6501da6",
+          "source_size_bytes": 3564985,
+          "source_mtime_ns": 1787995222000000000,
+          "known_shading_siblings": [
+            "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/HighresScreenshot00002.png",
+            "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/HighresScreenshot00003.png",
+            "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/ScreenShot00002.png",
+            "Scence/DiXiaKeJiYuan_DianTi_Wai/Shading/PNG/ScreenShot00003.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "漆黑地下种子库仰拍发光玻璃罐近景",
+          "dims": [
+            1912,
+            1008
+          ],
+          "sha256": "259ac9f072afcfbb5f673016b15705bf6d5a7a10d78ee9785cc4a85ea15b8922",
+          "kind": "crop",
+          "updated_at": "2026-12-04T16:22:27+08:00"
+        }
+      }
+    },
+    "Scence/BeiOuBingHe": {
+      "asset_id": "Scence/BeiOuBingHe",
+      "slots": {
+        "ice_cave": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\BeiOuBingHe\\ice_cave.png",
+          "rel_file": "library/Scence/BeiOuBingHe/ice_cave.png",
+          "tier": "design",
+          "source_rel": "Scence/BeiOuBingHe/Design/BeiOuBingHe_BG_2.jpg",
+          "source_asset_id": "Scence/BeiOuBingHe",
+          "source_sha256": "d35a02dc0d827b4111e350a8e0a3b390adc66425f8e4d38b28349f2712a35764",
+          "source_size_bytes": 2923997,
+          "source_mtime_ns": 1782712449000000000,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "北欧冰河冰窟外貌与冰裂环境设计图",
+          "dims": [
+            1920,
+            784
+          ],
+          "sha256": "6953303fb52a0ce4a8b624ea84541c4c46636d77d969216f73b1cb34080de7ad",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:49+08:00"
+        }
+      }
+    },
+    "Scence/JingCheng_LuYinZhuChu_Nei": {
+      "asset_id": "Scence/JingCheng_LuYinZhuChu_Nei",
+      "slots": {
+        "bedroom": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\JingCheng_LuYinZhuChu_Nei\\bedroom.png",
+          "rel_file": "library/Scence/JingCheng_LuYinZhuChu_Nei/bedroom.png",
+          "tier": "shading",
+          "source_rel": "Scence/JingCheng_LuYinZhuChu_Nei/Shading/JingCheng_LuYinZhuChu_Nei_BG_Shade.jpg",
+          "source_asset_id": "Scence/JingCheng_LuYinZhuChu_Nei",
+          "source_sha256": "149a030e326e6d9016466f81d025b25ad6fa0a7b85c34d5e56ef28af1d844db0",
+          "source_size_bytes": 2723421,
+          "source_mtime_ns": 1793188494208942100,
+          "known_shading_siblings": [
+            "Scence/JingCheng_LuYinZhuChu_Nei/Shading/JingCheng_LuYinZhuChu_Nei_BG_Shade.jpg"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "京城陆隐住处日间窗光室内单格Shading",
+          "dims": [
+            1597,
+            537
+          ],
+          "sha256": "1b0df7ea8aeb7386ec4b2a7cdabec99b972f7f79e3e47bddfe5157fdd6bfbb4d",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:49+08:00"
+        }
+      }
+    },
+    "Scence/FengJingKuangDong": {
+      "asset_id": "Scence/FengJingKuangDong",
+      "slots": {
+        "cave_mouth": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\FengJingKuangDong\\cave_mouth.png",
+          "rel_file": "library/Scence/FengJingKuangDong/cave_mouth.png",
+          "tier": "design",
+          "source_rel": "Scence/FengJingKuangDong/Design/FengJingKuangDong_BG.jpg",
+          "source_asset_id": "Scence/FengJingKuangDong",
+          "source_sha256": "6f88e201b69456a3dc7e55ea21dfabb14f0530ecf9a9391ca8f0f12e38c64ef5",
+          "source_size_bytes": 1549204,
+          "source_mtime_ns": 1782712449000000000,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "风晶矿洞岩壁洞口与青色风晶单格设计图",
+          "dims": [
+            1817,
+            936
+          ],
+          "sha256": "9e4605400b49ac5378b82a81b135448a4098d8d3be22459b29bbea221b392312",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:50+08:00"
+        }
+      }
+    },
+    "Scence/JingChengWai_ShanDing": {
+      "asset_id": "Scence/JingChengWai_ShanDing",
+      "slots": {
+        "sunset_ridge": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\JingChengWai_ShanDing\\sunset_ridge.png",
+          "rel_file": "library/Scence/JingChengWai_ShanDing/sunset_ridge.png",
+          "tier": "shading",
+          "source_rel": "Scence/JingChengWai_ShanDing/Shading/JingChengWai_ShanDing_BG_Shade.jpg",
+          "source_asset_id": "Scence/JingChengWai_ShanDing",
+          "source_sha256": "2ab4491f6244b6410e7f7b47f5151e6cd6d146cd03bbed04be859ddf95340876",
+          "source_size_bytes": 2991189,
+          "source_mtime_ns": 1793188424898941000,
+          "known_shading_siblings": [
+            "Scence/JingChengWai_ShanDing/Shading/JingChengWai_ShanDing_BG_Shade.jpg"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "京城外山顶林间坡地单格Shading",
+          "dims": [
+            1433,
+            602
+          ],
+          "sha256": "b059981a7778ae4fcf79857e115af887766d1a990daee6aa79cce99503031f32",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:50+08:00"
+        }
+      }
+    },
+    "Scence/FeiQiShangChang_Nei": {
+      "asset_id": "Scence/FeiQiShangChang_Nei",
+      "slots": {
+        "mall_hall": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\FeiQiShangChang_Nei\\mall_hall.png",
+          "rel_file": "library/Scence/FeiQiShangChang_Nei/mall_hall.png",
+          "tier": "design",
+          "source_rel": "Scence/FeiQiShangChang_Nei/Design/FeiQiShangChang_Nei_BG.jpg",
+          "source_asset_id": "Scence/FeiQiShangChang_Nei",
+          "source_sha256": "98fe4bc158c10f1719f1e065841f67405279756c5823105a25a46caf75b1ae58",
+          "source_size_bytes": 1858751,
+          "source_mtime_ns": 1782712449000000000,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "废弃商场圆顶大厅仰视内部设计单格",
+          "dims": [
+            1011,
+            403
+          ],
+          "sha256": "22f35d51671032bb69783358045c02549c88d8d9ebd33c313aa4f594687e47d6",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:50+08:00"
+        },
+        "mall_hall_hd": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\FeiQiShangChang_Nei\\mall_hall_hd.png",
+          "rel_file": "library/Scence/FeiQiShangChang_Nei/mall_hall_hd.png",
+          "tier": "design",
+          "source_rel": "Scence/FeiQiShangChang_Nei/Design/FeiQiShangChang_Nei_BG_2.jpg",
+          "source_asset_id": "Scence/FeiQiShangChang_Nei",
+          "source_sha256": "ac7f988a8b3a16b42cbebfba2b789d37edde8d9b4b9957cbf30149e2e86312c4",
+          "source_size_bytes": 6184419,
+          "source_mtime_ns": 1782712449000000000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "废弃商场玻璃穹顶大厅高清图",
+          "dims": [
+            1920,
+            773
+          ],
+          "sha256": "50b85ba3d262f8b6195a2fe55efe6245f797ee1043267eaf6399d471368b31bd",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:40+08:00"
+        },
+        "mall_atrium_dark": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\FeiQiShangChang_Nei\\mall_atrium_dark.png",
+          "rel_file": "library/Scence/FeiQiShangChang_Nei/mall_atrium_dark.png",
+          "tier": "design",
+          "source_rel": "Scence/FeiQiShangChang_Nei/Design/FeiQiShangChang_Nei_BG_2.jpg",
+          "source_asset_id": "Scence/FeiQiShangChang_Nei",
+          "source_sha256": "ac7f988a8b3a16b42cbebfba2b789d37edde8d9b4b9957cbf30149e2e86312c4",
+          "source_size_bytes": 6184419,
+          "source_mtime_ns": 1782712449000000000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "废弃商场幽暗多层破败中庭高清图",
+          "dims": [
+            1920,
+            804
+          ],
+          "sha256": "3b479afebc04d4493ca4660aea84a951c2310dbc2fe2ad28f5e42177a6abc787",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:40+08:00"
+        }
+      }
+    },
+    "Scence/FeiQiCangKu_Wai": {
+      "asset_id": "Scence/FeiQiCangKu_Wai",
+      "slots": {
+        "warehouse_ext": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\FeiQiCangKu_Wai\\warehouse_ext.png",
+          "rel_file": "library/Scence/FeiQiCangKu_Wai/warehouse_ext.png",
+          "tier": "shading",
+          "source_rel": "Scence/FeiQiCangKu_Wai/Shading/FeiQiCangKu_Wai_BG_Shade.jpg",
+          "source_asset_id": "Scence/FeiQiCangKu_Wai",
+          "source_sha256": "ce866b953b7f2bc868d3ea25cb5dc5ce5a2810f81dacf08c8f5c4962bc840d92",
+          "source_size_bytes": 25372815,
+          "source_mtime_ns": 1794908868000000000,
+          "known_shading_siblings": [
+            "Scence/FeiQiCangKu_Wai/Shading/FeiQiCangKu_Wai_BG_Shade.jpg"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "废弃仓库外景单格Shading",
+          "dims": [
+            1920,
+            781
+          ],
+          "sha256": "c7d6abf41e359540eb8e9a720af619a7607d6984e9a48e6d824ef07775a63d98",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:51+08:00"
+        }
+      }
+    },
+    "Scence/JingCheng_GuangChang": {
+      "asset_id": "Scence/JingCheng_GuangChang",
+      "slots": {
+        "plaza_high": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\JingCheng_GuangChang\\plaza_high.png",
+          "rel_file": "library/Scence/JingCheng_GuangChang/plaza_high.png",
+          "tier": "design",
+          "source_rel": "Scence/JingCheng_GuangChang/Design/JingCheng_GuangChang_BG.jpg",
+          "source_asset_id": "Scence/JingCheng_GuangChang",
+          "source_sha256": "cc6c429ba40caae86da382416cb50a205209dee1f83b5fdb6ef9e7c42698c6ac",
+          "source_size_bytes": 5500253,
+          "source_mtime_ns": 1782712449000000000,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "废墟广场高塔俯视全景设计单格",
+          "dims": [
+            1920,
+            804
+          ],
+          "sha256": "d15d36e99bd74d29fce7fda9bb9b3d0c44a5c92f1c7aa13a81ca7390e264b33d",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:52+08:00"
+        }
+      }
+    },
+    "Pro/TouZi": {
+      "asset_id": "Pro/TouZi",
+      "slots": {
+        "dot_one": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Pro\\TouZi\\dot_one.png",
+          "rel_file": "library/Pro/TouZi/dot_one.png",
+          "tier": "shading",
+          "source_rel": "Pro/TouZi/Shading/PNG/TouZ_A.png",
+          "source_asset_id": "Pro/TouZi",
+          "source_sha256": "951b3c1d6321e9dbb66f0a71387d69dc0e9c60c0a9181f5b70c0b3ffe30eabcf",
+          "source_size_bytes": 1151527,
+          "source_mtime_ns": 1779698712000000000,
+          "known_shading_siblings": [
+            "Pro/TouZi/Shading/PNG/TouZ_A.png",
+            "Pro/TouZi/Shading/PNG/TouZ_B.png",
+            "Pro/TouZi/Shading/PNG/TouZ_C.png",
+            "Pro/TouZi/Shading/PNG/TouZ_D.png",
+            "Pro/TouZi/Shading/PNG/TouZ_E.png",
+            "Pro/TouZi/Shading/PNG/TouZ_F.png",
+            "Pro/TouZi/Shading/TouZi_Pro_Shade.jpg"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "骰子深色实体与发光晶核Shading单格",
+          "dims": [
+            788,
+            346
+          ],
+          "sha256": "35fb76c965d91c71396bddd1d6ac22370130ae5b0ef53b5a4fb6de996241221c",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:52+08:00"
+        }
+      }
+    },
+    "VFX/ShiJianJingZhiKongJian": {
+      "asset_id": "VFX/ShiJianJingZhiKongJian",
+      "slots": {
+        "void_main": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\VFX\\ShiJianJingZhiKongJian\\void_main.png",
+          "rel_file": "library/VFX/ShiJianJingZhiKongJian/void_main.png",
+          "tier": "design",
+          "source_rel": "其他设计/ShiJianJingZhiKongJian/Design/ShiJianJingZhiKongJian.jpg",
+          "source_asset_id": "VFX/ShiJianJingZhiKongJian",
+          "source_sha256": "31ad690ee132c7c12c259f527da2fc10612059e6f36bfb2e47c53c93db9d0abc",
+          "source_size_bytes": 881308,
+          "source_mtime_ns": 1782712449000000000,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "时间静止空间深邃灰白虚空环波设计图",
+          "dims": [
+            1600,
+            671
+          ],
+          "sha256": "09b7079ac141338cb17f38722230a80d305d9795d88525f5f41de49b4c934da7",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:23:53+08:00"
+        }
+      }
+    },
+    "Scence/FeiQiChaoShi": {
+      "asset_id": "Scence/FeiQiChaoShi",
+      "slots": {
+        "facade": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\FeiQiChaoShi\\facade.png",
+          "rel_file": "library/Scence/FeiQiChaoShi/facade.png",
+          "tier": "design",
+          "source_rel": "Scence/FeiQiChaoShi/Design/FeiQiChaoShiWai_BG.png",
+          "source_asset_id": "Scence/FeiQiChaoShi",
+          "source_sha256": "7a8eb0d2b8c56506f29ba55d0e16a3a001c0f0c4e4bf52e887701fdf2b9aed80",
+          "source_size_bytes": 6614174,
+          "source_mtime_ns": 1793188490251565400,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "废弃超市完整外立面建筑结构设计单格",
+          "dims": [
+            664,
+            903
+          ],
+          "sha256": "f97c9a4dee89d7f1c8defd78c775b8b4ba805e2e88937ff2a20e5e5f697e8bc3",
+          "kind": "crop",
+          "updated_at": "2026-12-04T15:24:18+08:00"
+        },
+        "basement_hole": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\FeiQiChaoShi\\basement_hole.png",
+          "rel_file": "library/Scence/FeiQiChaoShi/basement_hole.png",
+          "tier": "design",
+          "source_rel": "Scence/FeiQiChaoShi/Design/FeiQiChaoShi_BG.jpg",
+          "source_asset_id": "Scence/FeiQiChaoShi",
+          "source_sha256": "141f52f58af09c87eaaeeddbbe0fe44c2d65a78d8e94a5072eff28af0627e6a9",
+          "source_size_bytes": 2474834,
+          "source_mtime_ns": 1793188513083880400,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "第6集废弃超市地下室纯混凝土破顶天窗氛围图（密闭空间无货架无楼梯无红肉触手）",
+          "dims": [
+            1835,
+            793
+          ],
+          "sha256": "bfc3f016059780affc28931cfe92ff689363285d78d6de02f92cd629f435008b",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:39+08:00"
+        },
+        "exterior_hd": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\FeiQiChaoShi\\exterior_hd.png",
+          "rel_file": "library/Scence/FeiQiChaoShi/exterior_hd.png",
+          "tier": "design",
+          "source_rel": "Scence/FeiQiChaoShi_LouDing/Design/FeiQiChaoShi_LouDing_BG_3.jpg",
+          "source_asset_id": "Scence/FeiQiChaoShi_LouDing",
+          "source_sha256": "c2cd9c63c92fe703bcfb77e06792c3c374328112edfb33b53baf64465a980746",
+          "source_size_bytes": 6051864,
+          "source_mtime_ns": 1782712449000000000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "废弃超市完整外观建筑与破旧都市周围环境高清图",
+          "dims": [
+            1920,
+            773
+          ],
+          "sha256": "8edc961fb093f2ad231a26467afd15448730c0ec00dac0d86563c722bfc7aeab",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:39+08:00"
+        }
+      }
+    },
+    "Character/LuYin_ZangBan": {
+      "asset_id": "Character/LuYin_ZangBan",
+      "slots": {
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_ZangBan\\front.png",
+          "rel_file": "library/Character/LuYin_ZangBan/front.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (1).png",
+          "source_asset_id": "Character/LuYin_ZangBan",
+          "source_sha256": "fa750c752bcaab7848566e1e3bc6f59ede0a55448ae20867f766be0e15327583",
+          "source_size_bytes": 16760393,
+          "source_mtime_ns": 1793949012000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_ZangBan/Shading/LuYin_ZangBan_CH_Shade.jpg",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (1).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (2).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (3).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (4).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (5).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (6).png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐战损脏版正面4K全身（伤口已愈但蓝丹宁夹克/面部带浓重战尘污渍，无校色球）",
+          "dims": [
+            1045,
+            1600
+          ],
+          "sha256": "39e61a68ca1741e48c9f87ed3c11faa963776fab30b5a23e5c3d1189c38c9f41",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:33+08:00"
+        },
+        "side_34": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_ZangBan\\side_34.png",
+          "rel_file": "library/Character/LuYin_ZangBan/side_34.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (2).png",
+          "source_asset_id": "Character/LuYin_ZangBan",
+          "source_sha256": "7922887e54afcd09547f68e5fd4d2c6b22e696b6872e69b68b70e327cce05be6",
+          "source_size_bytes": 16475989,
+          "source_mtime_ns": 1793949283000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_ZangBan/Shading/LuYin_ZangBan_CH_Shade.jpg",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (1).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (2).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (3).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (4).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (5).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (6).png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐战损脏版3/4侧面4K全身（无校色球）",
+          "dims": [
+            1045,
+            1600
+          ],
+          "sha256": "ea6cf88425cc3ea184fb0d149b88cbe4107fd85d05054067f8f684e5ea072b00",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:33+08:00"
+        },
+        "side": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_ZangBan\\side.png",
+          "rel_file": "library/Character/LuYin_ZangBan/side.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (3).png",
+          "source_asset_id": "Character/LuYin_ZangBan",
+          "source_sha256": "555bcbed02c0d0b4c38892e6e78a539e3d48474b59ec275b80a3e076c42a3bef",
+          "source_size_bytes": 15133450,
+          "source_mtime_ns": 1793949508000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_ZangBan/Shading/LuYin_ZangBan_CH_Shade.jpg",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (1).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (2).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (3).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (4).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (5).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (6).png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐战损脏版正侧面4K全身（无校色球）",
+          "dims": [
+            882,
+            1600
+          ],
+          "sha256": "8b76fba876921385052972fee863db056e3c7592e279e8a09118c13733522f79",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:34+08:00"
+        },
+        "back": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_ZangBan\\back.png",
+          "rel_file": "library/Character/LuYin_ZangBan/back.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (4).png",
+          "source_asset_id": "Character/LuYin_ZangBan",
+          "source_sha256": "3123309e78ab73fab55504f1c603f31a609a13fa3080a50ae4e98000bb3c01ef",
+          "source_size_bytes": 16516778,
+          "source_mtime_ns": 1793949610000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_ZangBan/Shading/LuYin_ZangBan_CH_Shade.jpg",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (1).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (2).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (3).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (4).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (5).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (6).png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐战损脏版背面4K全身（带战尘与白色背部图腾，无校色球）",
+          "dims": [
+            1045,
+            1600
+          ],
+          "sha256": "65588fdc8a5fa8e5eef46e7fa1c5cb1ef3ed9d63ca2a5c3f56d50d49935bbc31",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:34+08:00"
+        },
+        "face_34": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_ZangBan\\face_34.png",
+          "rel_file": "library/Character/LuYin_ZangBan/face_34.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (5).png",
+          "source_asset_id": "Character/LuYin_ZangBan",
+          "source_sha256": "40aa000280ecd867174242e02782f5205f10229083ec2654aaa6a13b77744319",
+          "source_size_bytes": 20504573,
+          "source_mtime_ns": 1793950271000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_ZangBan/Shading/LuYin_ZangBan_CH_Shade.jpg",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (1).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (2).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (3).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (4).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (5).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (6).png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐战损脏版3/4侧脸与立领4K（面颊/颈部战尘）",
+          "dims": [
+            1600,
+            1568
+          ],
+          "sha256": "b2bb955ed2fd818d50d07eb9830a15e1be19f10c3a25b866ff09a118019d1316",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:35+08:00"
+        },
+        "face": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_ZangBan\\face.png",
+          "rel_file": "library/Character/LuYin_ZangBan/face.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (6).png",
+          "source_asset_id": "Character/LuYin_ZangBan",
+          "source_sha256": "f82a014838bc8f38c9d63e8a996c16a2769c166509f4e8a331107f8a0d594990",
+          "source_size_bytes": 21448619,
+          "source_mtime_ns": 1793950452000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_ZangBan/Shading/LuYin_ZangBan_CH_Shade.jpg",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (1).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (2).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (3).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (4).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (5).png",
+            "Character/LuYin_ZangBan/Shading/PNG/LuYin_ZangBan (6).png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐战损脏版正面4K面部与战损领口",
+          "dims": [
+            1600,
+            1568
+          ],
+          "sha256": "d6660528bac96fdf917baff5c215358e72a5dbd57e52ee19ebe226dfa33618d9",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:36+08:00"
+        }
+      }
+    },
+    "Character/LuYin_YouBiShangBanXin": {
+      "asset_id": "Character/LuYin_YouBiShangBanXin",
+      "slots": {
+        "side": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_YouBiShangBanXin\\side.png",
+          "rel_file": "library/Character/LuYin_YouBiShangBanXin/side.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanA.png",
+          "source_asset_id": "Character/LuYin_YouBiShangBanXin",
+          "source_sha256": "012d495317fdcdac2c6b8354b19b3ea583befde4827100ea5c66f422d15a1b75",
+          "source_size_bytes": 17223553,
+          "source_mtime_ns": 1773893955000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_YouBiShangBanXin/Shading/LuYin_YouBiShangBanXin_CH_Shade.jpg",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanA.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanB.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanC.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanD.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanE.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐右臂伤版正侧面4K全身（无校色球）",
+          "dims": [
+            882,
+            1600
+          ],
+          "sha256": "86d48d69b58de69f41d4cb0ca4840275da60ec07b842de9930a75ed6e0b212ab",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:36+08:00"
+        },
+        "front": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_YouBiShangBanXin\\front.png",
+          "rel_file": "library/Character/LuYin_YouBiShangBanXin/front.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanB.png",
+          "source_asset_id": "Character/LuYin_YouBiShangBanXin",
+          "source_sha256": "ed91b4e3459d3821ea372d65ac0da2d5b31aa4b11455aec5ff7dfd4300dedf00",
+          "source_size_bytes": 18850772,
+          "source_mtime_ns": 1773893604000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_YouBiShangBanXin/Shading/LuYin_YouBiShangBanXin_CH_Shade.jpg",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanA.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanB.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanC.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanD.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanE.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐右臂伤版正面4K全身（右臂破损缠伤，无校色球）",
+          "dims": [
+            1045,
+            1600
+          ],
+          "sha256": "8c9b40971925cf4b6bb46e69e62ebecccc7e562b4c5fb714e37cb74b4752261c",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:37+08:00"
+        },
+        "face": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_YouBiShangBanXin\\face.png",
+          "rel_file": "library/Character/LuYin_YouBiShangBanXin/face.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanC.png",
+          "source_asset_id": "Character/LuYin_YouBiShangBanXin",
+          "source_sha256": "5e293d998fca34dcfac284fb753194f62bc7bb122d06e8b38999de0a370ff38b",
+          "source_size_bytes": 25753459,
+          "source_mtime_ns": 1773893626000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_YouBiShangBanXin/Shading/LuYin_YouBiShangBanXin_CH_Shade.jpg",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanA.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanB.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanC.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanD.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanE.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐右臂伤版正面4K面部",
+          "dims": [
+            1600,
+            1568
+          ],
+          "sha256": "c5d76e3dac87941c427f66a799725754829f80e33cb5a6ef76bfd8b335ac55ee",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:38+08:00"
+        },
+        "side_34": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_YouBiShangBanXin\\side_34.png",
+          "rel_file": "library/Character/LuYin_YouBiShangBanXin/side_34.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanD.png",
+          "source_asset_id": "Character/LuYin_YouBiShangBanXin",
+          "source_sha256": "8079e408fc5bea5f61349e75a2f857a364e9c356ef21dd3beb698c77584d0173",
+          "source_size_bytes": 18892886,
+          "source_mtime_ns": 1773893869000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_YouBiShangBanXin/Shading/LuYin_YouBiShangBanXin_CH_Shade.jpg",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanA.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanB.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanC.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanD.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanE.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐右臂伤版3/4侧面4K全身（无校色球）",
+          "dims": [
+            1045,
+            1600
+          ],
+          "sha256": "7b37d5948e2ff41ee1562a53c00e117a65480a6e08d9e00730b41070eabea5be",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:38+08:00"
+        },
+        "face_34": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Character\\LuYin_YouBiShangBanXin\\face_34.png",
+          "rel_file": "library/Character/LuYin_YouBiShangBanXin/face_34.png",
+          "tier": "shading",
+          "source_rel": "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanE.png",
+          "source_asset_id": "Character/LuYin_YouBiShangBanXin",
+          "source_sha256": "5d0b6702954537998f3534ea8791bc7dda947e65724f2b941160c94939144450",
+          "source_size_bytes": 25763242,
+          "source_mtime_ns": 1773893876000000000,
+          "known_shading_siblings": [
+            "Character/LuYin_YouBiShangBanXin/Shading/LuYin_YouBiShangBanXin_CH_Shade.jpg",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanA.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanB.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanC.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanD.png",
+            "Character/LuYin_YouBiShangBanXin/Shading/PNG/LuYin_YouBiShangBanE.png"
+          ],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "陆隐右臂伤版3/4侧脸4K",
+          "dims": [
+            1600,
+            1568
+          ],
+          "sha256": "0a0e4b35b65dc109af5d4f9c57a88eba5b8060d9f2f8b2e9644c7ff549c731b8",
+          "kind": "crop",
+          "updated_at": "2026-12-04T17:16:39+08:00"
+        }
+      }
+    },
+    "Scence/TanJingZhiLu_QiuLing": {
+      "asset_id": "Scence/TanJingZhiLu_QiuLing",
+      "slots": {
+        "art_main": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\TanJingZhiLu_QiuLing\\art_main.png",
+          "rel_file": "library/Scence/TanJingZhiLu_QiuLing/art_main.png",
+          "tier": "design",
+          "source_rel": "Scence/TanJingZhiLu_QiuLing/Design/TanJingZhiLu_QiuLing_BG.jpg",
+          "source_asset_id": "Scence/TanJingZhiLu_QiuLing",
+          "source_sha256": "25c44fc9c10c61a7608bd8cf22bcf73f0e1410efe4864777a326013c1724851a",
+          "source_size_bytes": 15423704,
+          "source_mtime_ns": 1793894939000000000,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "第24集 用户指定气氛主图，仅材质光色",
+          "dims": [
+            3982,
+            1686
+          ],
+          "sha256": "8eb24da30b1adb291de974f83076500d674425ef1b7ed288bf19114ceb9e51eb",
+          "kind": "crop",
+          "updated_at": "2026-12-15T11:52:32+08:00"
+        },
+        "ep024_1215_view01": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\TanJingZhiLu_QiuLing\\ep024_1215_view01.png",
+          "rel_file": "library/Scence/TanJingZhiLu_QiuLing/ep024_1215_view01.png",
+          "tier": "root",
+          "source_rel": "//192.168.3.252/中影年年文化传媒有限公司/6动画基地/制作中心/地编组/Z_钟胜瀚/交接/TO_周老师/12.15/探境之路丘陵.png",
+          "source_asset_id": null,
+          "source_sha256": "755b186064e4f221031839bb5e96817015c10995a44cdaee78622d80d7048096",
+          "source_size_bytes": 81643360,
+          "source_mtime_ns": 1797249487816429000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "EP024 地编原机位 大拱 12.15",
+          "dims": [
+            5120,
+            1991
+          ],
+          "sha256": "4d22049a9ad34c269fb7e5f90b4c4d5446da405a5f6cce27a0c9edac53c77ce3",
+          "kind": "crop",
+          "updated_at": "2026-12-15T11:52:35+08:00"
+        },
+        "ep024_1215_view02": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\TanJingZhiLu_QiuLing\\ep024_1215_view02.png",
+          "rel_file": "library/Scence/TanJingZhiLu_QiuLing/ep024_1215_view02.png",
+          "tier": "root",
+          "source_rel": "//192.168.3.252/中影年年文化传媒有限公司/6动画基地/制作中心/地编组/Z_钟胜瀚/交接/TO_周老师/12.15/探境之路丘陵.png",
+          "source_asset_id": null,
+          "source_sha256": "755b186064e4f221031839bb5e96817015c10995a44cdaee78622d80d7048096",
+          "source_size_bytes": 81643360,
+          "source_mtime_ns": 1797249487816429000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "EP024 地编原机位 弯峰 12.15",
+          "dims": [
+            5120,
+            1991
+          ],
+          "sha256": "1767a7fb35bf7c5fbdad5dfa9868719431a6ca40d6b71a023a75118663960fa8",
+          "kind": "crop",
+          "updated_at": "2026-12-15T11:52:37+08:00"
+        },
+        "ep024_1215_view03": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\TanJingZhiLu_QiuLing\\ep024_1215_view03.png",
+          "rel_file": "library/Scence/TanJingZhiLu_QiuLing/ep024_1215_view03.png",
+          "tier": "root",
+          "source_rel": "//192.168.3.252/中影年年文化传媒有限公司/6动画基地/制作中心/地编组/Z_钟胜瀚/交接/TO_周老师/12.15/探境之路丘陵.png",
+          "source_asset_id": null,
+          "source_sha256": "755b186064e4f221031839bb5e96817015c10995a44cdaee78622d80d7048096",
+          "source_size_bytes": 81643360,
+          "source_mtime_ns": 1797249487816429000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "EP024 地编原机位 台地侧向 12.15",
+          "dims": [
+            5120,
+            1991
+          ],
+          "sha256": "b7b28809f45abf4c182c787c9ed8e918d07719891031ca459786caab56deb48a",
+          "kind": "crop",
+          "updated_at": "2026-12-15T11:52:40+08:00"
+        },
+        "ep024_1215_view04": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\TanJingZhiLu_QiuLing\\ep024_1215_view04.png",
+          "rel_file": "library/Scence/TanJingZhiLu_QiuLing/ep024_1215_view04.png",
+          "tier": "root",
+          "source_rel": "//192.168.3.252/中影年年文化传媒有限公司/6动画基地/制作中心/地编组/Z_钟胜瀚/交接/TO_周老师/12.15/探境之路丘陵.png",
+          "source_asset_id": null,
+          "source_sha256": "755b186064e4f221031839bb5e96817015c10995a44cdaee78622d80d7048096",
+          "source_size_bytes": 81643360,
+          "source_mtime_ns": 1797249487816429000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "EP024 地编原机位 行星逆光 12.15",
+          "dims": [
+            5120,
+            1991
+          ],
+          "sha256": "a143527be6bb7c7d2f71b10bfd8271a509d4765eee738a9398de336b095b8809",
+          "kind": "crop",
+          "updated_at": "2026-12-15T11:52:42+08:00"
+        },
+        "ep024_1215_view05": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\TanJingZhiLu_QiuLing\\ep024_1215_view05.png",
+          "rel_file": "library/Scence/TanJingZhiLu_QiuLing/ep024_1215_view05.png",
+          "tier": "root",
+          "source_rel": "//192.168.3.252/中影年年文化传媒有限公司/6动画基地/制作中心/地编组/Z_钟胜瀚/交接/TO_周老师/12.15/探境之路丘陵.png",
+          "source_asset_id": null,
+          "source_sha256": "755b186064e4f221031839bb5e96817015c10995a44cdaee78622d80d7048096",
+          "source_size_bytes": 81643360,
+          "source_mtime_ns": 1797249487816429000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "EP024 地编原机位 近俯地表 12.15",
+          "dims": [
+            5120,
+            1991
+          ],
+          "sha256": "8efdc66458f92771c892757fc40c4152d6123b5c8205814d367e5570f3fbe281",
+          "kind": "crop",
+          "updated_at": "2026-12-15T11:52:44+08:00"
+        },
+        "ep024_1215_view06": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\TanJingZhiLu_QiuLing\\ep024_1215_view06.png",
+          "rel_file": "library/Scence/TanJingZhiLu_QiuLing/ep024_1215_view06.png",
+          "tier": "root",
+          "source_rel": "//192.168.3.252/中影年年文化传媒有限公司/6动画基地/制作中心/地编组/Z_钟胜瀚/交接/TO_周老师/12.15/探境之路丘陵.png",
+          "source_asset_id": null,
+          "source_sha256": "755b186064e4f221031839bb5e96817015c10995a44cdaee78622d80d7048096",
+          "source_size_bytes": 81643360,
+          "source_mtime_ns": 1797249487816429000,
+          "known_shading_siblings": [],
+          "pin_design": false,
+          "status": "verified",
+          "view_desc": "EP024 地编原机位 远俯峡谷 12.15",
+          "dims": [
+            5120,
+            1991
+          ],
+          "sha256": "53eb6ea7639d9a0e5afd3633a2df975e6f15370acfd4c7cca2a910d5219d6c79",
+          "kind": "crop",
+          "updated_at": "2026-12-15T11:52:47+08:00"
+        },
+        "ep024_art_floor": {
+          "file": "<TX_WORKSPACE>\\asset_vault\\library\\Scence\\TanJingZhiLu_QiuLing\\ep024_art_floor.png",
+          "rel_file": "library/Scence/TanJingZhiLu_QiuLing/ep024_art_floor.png",
+          "tier": "design",
+          "source_rel": "Scence/TanJingZhiLu_QiuLing/Design/TanJingZhiLu_QiuLing_BG.jpg",
+          "source_asset_id": "Scence/TanJingZhiLu_QiuLing",
+          "source_sha256": "25c44fc9c10c61a7608bd8cf22bcf73f0e1410efe4864777a326013c1724851a",
+          "source_size_bytes": 15423704,
+          "source_mtime_ns": 1793894939000000000,
+          "known_shading_siblings": [],
+          "pin_design": true,
+          "status": "verified",
+          "view_desc": "EP024 只取红沙地貌与层岩，不含星体",
+          "dims": [
+            3060,
+            697
+          ],
+          "sha256": "ff7d81acae6d66547de2f6094800f4772c9f0ae57c61c178af2c8cf03391ba56",
+          "kind": "crop",
+          "updated_at": "2026-12-15T11:53:10+08:00"
         }
       }
     }

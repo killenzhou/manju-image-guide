@@ -10,7 +10,7 @@ def attach(S, write, inside, sha, date):
     from repairs import Repairs
     from wireless import Wireless
     from speech import Speech
-    from repair_policy import normalize_issues, render_route, planner_choice, paid_cap
+    from repair_policy import normalize_issues, render_route, planner_choice, paid_cap, default_paid_cap
     import os
 
     def read(p, default):
@@ -297,7 +297,8 @@ def attach(S, write, inside, sha, date):
                     seen.add((r['scope'],r['shot']))
                     route=render_route(req.get('render_route'))
                     planner=planner_choice(req.get('planner'))
-                    cap=paid_cap(req.get('paid_cap'),route)
+                    raw_cap=req.get('paid_cap')
+                    cap=paid_cap(default_paid_cap(route) if raw_cap is None else raw_cap,route)
                     if records and records[0]['paid_cap']!=cap:
                         raise ValueError('同批返修须使用同一个积分总上限。')
                     if records and records[0]['render_route']!=route:

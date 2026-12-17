@@ -153,3 +153,130 @@ def archive_media(source, folder, kind, segment, still_gif=False):
         dimensions = {'width': im.width, 'height': im.height, 'frames': im.n_frames}
     return {'clip': clip.name, 'gif': gif.name, 'frames': frames, 'gif_size': dimensions,
             'size': inspect(folder / frames[0], 'PNG')}
+
+
+def probe_video(source):
+    """Return basic video metadata using OpenCV and verify the first frame is readable."""
+    import cv2
+
+    cap = cv2.VideoCapture(str(source))
+    try:
+        if not cap.isOpened():
+            raise ValueError(f'无法打开视频文件：{source}')
+        width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH) or 0)
+        height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0)
+        fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0)
+        frame_count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        ok, _ = cap.read()
+        if not ok or width <= 0 or height <= 0:
+            raise ValueError(f'视频首帧解码失败：{source}')
+        duration = (frame_count / fps) if fps > 0 and frame_count > 0 else 0.0
+        return {
+            'width': width,
+            'height': height,
+            'fps': round(fps, 3) if fps > 0 else None,
+            'frame_count': frame_count,
+            'duration_s': round(duration, 3) if duration > 0 else None,
+        }
+    finally:
+        cap.release()
+
+
+def archive_douyin_video(source_mp4, folder, fmt='both', segment=None, gif_fps=15, gif_width=720):
+    """Archive a downloaded watermark-free Douyin MP4 into MP4/clip/GIF/keyframes."""
+    try:
+        from PIL import Image
+    except ImportError:
+        raise ValueError('入库前需要本机图片处理组件 Pillow') from None
+
+    if fmt not in {'mp4', 'gif', 'both'}:
+        raise ValueError(f'不支持的输出格式：{fmt}（仅支持 mp4 / gif / both）')
+
+    meta = probe_video(source_mp4)
+    duration = meta['duration_s'] or 0.0
+    if duration <= 0:
+        raise ValueError('无法读取视频有效时长')
+
+    if segment is not None:
+        start, end = float(segment[0]), float(segment[1])
+        if start < 0 or end <= start:
+            raise ValueError('秒段必须满足 0 <= 开始 < 结束')
+        if start >= duration:
+            raise ValueError(f'所选起始时间 {start}s 超出视频总时长 {duration:.2f}s')
+        end = min(end, duration)
+        seconds = end - start
+        if seconds < 0.5:
+            raise ValueError('裁剪片段过短（至少 0.5 秒）')
+        if seconds > 30.0:
+            raise ValueError('裁剪片段过长（最多 30 秒）')
+        resolved_segment = [round(start, 4), round(end, 4)]
+    else:
+        resolved_segment = None
+
+    def inspect_image(path, expected):
+        with Image.open(path) as im:
+            if im.format != expected:
+                raise ValueError('输出文件格式不符')
+            dims = {'width': im.width, 'height': im.height}
+            im.load()
+            return dims
+
+    files = {}
+    if fmt in {'mp4', 'both'}:
+        orig = folder / 'original.mp4'
+        shutil.copyfile(source_mp4, orig)
+        files['original_mp4'] = orig.name
+        if resolved_segment is not None:
+            start, end = resolved_segment
+            clip_mp4 = folder / 'clip.mp4'
+            ffmpeg(
+                '-ss', f'{start:.4f}', *video_input(source_mp4), '-t', f'{end - start:.4f}',
+                '-map', '0:v:0', '-map', '0:a?', '-c:v', 'libx264', '-crf', '18',
+                '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+                clip_mp4,
+            )
+            probe_video(clip_mp4)
+            files['clip_mp4'] = clip_mp4.name
+
+    gif_segment = resolved_segment or [0.0, round(min(4.0, duration), 4)]
+    gif_seconds = gif_segment[1] - gif_segment[0]
+    if fmt in {'gif', 'both'}:
+        if not 0.5 <= gif_seconds <= 15.0:
+            raise ValueError('GIF 秒段须在 0.5–15 秒之间')
+        gif_path = folder / 'preview.gif'
+        filters = (
+            f"fps={int(gif_fps)},"
+            f"scale='if(gte(iw,ih),min({int(gif_width)},iw),-1)':'if(gte(iw,ih),-1,min({int(gif_width)},ih))':"
+            "flags=lanczos,split[a][b];"
+            "[a]palettegen=max_colors=256:reserve_transparent=0:stats_mode=full[p];"
+            "[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle"
+        )
+        ffmpeg(
+            '-ss', f'{gif_segment[0]:.4f}', *video_input(source_mp4), '-t', f'{gif_seconds:.4f}',
+            '-filter_threads', '1', '-filter_complex_threads', '1',
+            '-vf', filters, '-loop', '0', gif_path,
+        )
+        with Image.open(gif_path) as im:
+            if im.format != 'GIF' or im.n_frames < 2:
+                raise ValueError('生成的 GIF 帧数不足，请调整秒段')
+            im.seek(im.n_frames - 1)
+            im.load()
+            files['gif'] = gif_path.name
+            files['gif_size'] = {'width': im.width, 'height': im.height, 'frames': im.n_frames}
+
+    frame_range = resolved_segment or [0.0, duration]
+    span = frame_range[1] - frame_range[0]
+    frames = []
+    for i, fraction in enumerate((0.10, 0.50, 0.80), 1):
+        ts = min(max(0.0, frame_range[0] + span * fraction), max(0.0, duration - 0.05))
+        name = f'frame-{i:02d}.png'
+        ffmpeg('-ss', f'{ts:.4f}', *video_input(source_mp4), '-frames:v', '1', '-threads', '1', folder / name)
+        inspect_image(folder / name, 'PNG')
+        frames.append(name)
+
+    files['frames'] = frames
+    files['size'] = inspect_image(folder / frames[0], 'PNG')
+    files['video_size'] = {'width': meta['width'], 'height': meta['height'], 'duration_s': meta['duration_s']}
+    if resolved_segment is not None:
+        files['segment'] = resolved_segment
+    return files

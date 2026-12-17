@@ -569,7 +569,8 @@ async function sendRepairs(list){
   sending=true;paintQueue();
   try{
     await flushColorGrades();
-    const payload=list.map(r=>({key:r.key,feedback:st(r).feedback,marks:st(r).marks,render_route:route,planner,paid_cap:null}));
+    const autoCap=(renderRoutes[route.platform]?.external&&Number.isInteger(window.TX_PAID_CAP)&&window.TX_PAID_CAP>0)?window.TX_PAID_CAP:null;
+    const payload=list.map(r=>({key:r.key,feedback:st(r).feedback,marks:st(r).marks,render_route:route,planner,paid_cap:autoCap}));
     const resp=await api('/repair',JSON.stringify(payload));
     for(const r of list){repairSubmitted.add(r.key);setReturned(r);if(pending[r.shot]===r.key)delete pending[r.shot]}
     putLocal('-queued',pending);

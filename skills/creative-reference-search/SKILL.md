@@ -20,9 +20,16 @@ description: 根据提示词、剧情或已有参考搜创意案例，适用于�
 - `save` 返回永久参考 ID。带许可的视频生成短片、高清 PNG 与 GIF；静态图保留原图；字体、文案、UI 的第一版保存原页链接，可另将获准的静态预览按图片入库。`--allow-generation` 仅在该用途明确获准时添加。
 - 踏星出图时用 `lookup --for-generation` 取回高清帧，只借登记的效果层、环境或用光。Layout 仍锁机位、景别、人物与构图；仅收藏条目不作为出图输入。不启动独立出图流程，不改既有项目批准登记。
 
+## 踏星双路线特效参考规范（成片导向）
+
+- **只收成片效果，剔除教学**：搜索动态特效参考时只筛选直接展示成片结果的视频片段，剔除教程、参数演示、纯口播拆解。
+- **未指定来源先问用户**：若用户没有说明从哪里找参考，先询问确认走哪一条路线，不擅自混杂来源。
+  1. **原 GIF 方案**：检索指定本地资产库（如 EFX_Library），核对原片与起止秒段后交付独立循环 GIF、PureRef `.pur` 与出处说明。
+  2. **抖音方案**：通过 `douyin-open-cli` 搜片后先交付**可点击打开的候选列表**（标明参考编号如 `DY-01`、建议秒段、可借视觉元素与不借项）；**用户明确确认编号后再下载入库为 MP4 / GIF**。
+
 ## 命令
 
-从项目根目录运行，结果页文件夹用 `output/creative-reference-search/` 下的新名称。下面命令中的 `SCRIPT` 为本技能 `scripts/reference.py` 的路径；`INPUT` 是编制的 UTF-8 JSON，`BOARD` 为本次结果目录。
+从项目根目录运行，结果页文件夹用 `output/creative-reference-search/` 下的新名称。下面命令中的 `SCRIPT` 为本技能 `scripts/reference.py` 的路径；`DOUYIN_DL` 为 `scripts/douyin_dl.py`；`INPUT` 是编制的 UTF-8 JSON，`BOARD` 为本次结果目录。
 
 ```powershell
 python -X utf8 SCRIPT local --query '洞穴 光束 浮尘' --out LOCAL_JSON
@@ -31,6 +38,12 @@ python -X utf8 SCRIPT save --snapshot BOARD/results.json --id 07 --note '只借�
 python -X utf8 SCRIPT save --snapshot BOARD/results.json --id 08 --file ORIGINAL --range 72 76 --permission project --evidence '已核对项目用途' --allow-generation --shot Ep003_sc005_017
 python -X utf8 SCRIPT find 'Ep003_sc005_017'
 python -X utf8 SCRIPT lookup TXREF_ID --for-generation
+
+# 抖音无水印解析 / 下载 / 入库（集成 Evil0ctal/Douyin_TikTok_Download_API）
+python -X utf8 DOUYIN_DL inspect 'https://www.douyin.com/video/7561613565683567930'
+python -X utf8 DOUYIN_DL download 'https://www.douyin.com/video/7561613565683567930' --out work/dy_preview.mp4
+python -X utf8 SCRIPT douyin-save --url 'https://www.douyin.com/video/7561613565683567930' --format both --range 13 17 --note '只借巨月尺度感'
+python -X utf8 SCRIPT douyin-save --upgrade-id TXREF-665AAD5547B5 --format both --range 13 17
 ```
 
-远程原文件以 `--download-url HTTPS_URL` 替代 `--file`，该候选须已标可入库并写明 `--permission explicit --evidence ...`。工具默认库为 `Y:/TX/参考资料/镜头参考库/`；其他项目或测试通过 `--library` 指定。建板和链接收藏只需 Python；媒体入库使用本机 Pillow 和 FFmpeg。
+远程原文件以 `--download-url HTTPS_URL` 替代 `--file`，该候选须已标可入库并写明 `--permission explicit --evidence ...`。抖音下载默认走本地 `tools/Douyin_TikTok_Download_API`（`NativeSigner` + `wreq`，优先读取 `--cookie` / `DOUYIN_COOKIE` / `work/douyin_cookie.txt`，缺失时使用 Playwright 自动铸造访客 Cookie；若遇滑块/验证码拦截则停止并提示将浏览器 Cookie 写入 `work/douyin_cookie.txt`），也可设置 `DTK_API_BASE` 指向自建 DTK HTTP 服务。工具默认库为 `Y:/TX/参考资料/镜头参考库/`；其他项目或测试通过 `--library` 指定。建板和链接收藏只需 Python；媒体入库使用本机 Pillow、OpenCV 和 FFmpeg。

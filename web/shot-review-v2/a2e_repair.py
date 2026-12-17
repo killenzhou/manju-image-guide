@@ -13,6 +13,7 @@ from PIL import Image
 API='/api/v1'
 RATIOS={'1:1','4:3','3:4','16:9','9:16','2:3','3:2','21:9'}
 GPT_RATIOS=RATIOS|{'2:1','1:2','3:1','1:3','5:4','4:5','9:21','27:16','16:27','9:8','8:9'}
+NANO_RATIOS=RATIOS|{'4:5','5:4','1:4','4:1','1:8','8:1'}
 
 def a2e():
     path=Path(os.environ.get('TX_A2E_SCRIPT') or Path.home()/'.codex/skills/a2e/scripts/a2e.py')
@@ -60,6 +61,10 @@ def params(record,prompt='Image edit quote',input_urls=None):
         if not ratio:raise ValueError('A2E Seedream 5.0 Pro 只接受预设画幅，本镜原比例未匹配，请选择支持原画幅的路线。')
         return API+'/userText2Image/start',dict(prompt=prompt,model_type='seedream',model_version='5.0-pro',
                      aspect_ratio=ratio,resolution='2K',input_images=urls)
+    if model=='nano-banana-3':
+        ratio=ratio_name(w,h,NANO_RATIOS) or 'auto'
+        return API+'/userNanoBanana/start',dict(name='TX shot revision',prompt=prompt,model=model,
+                     aspect_ratio=ratio,image_size='2K',input_images=urls)
     if model=='gpt-image-2.6-sunburst':
         ratio=ratio_name(w,h,GPT_RATIOS)
         if not ratio:raise ValueError('A2E GPT Image 2.6 Sunburst 预设画幅与本镜不匹配。')
@@ -104,6 +109,8 @@ def execute(record,prompt,out,task_dir,expected,write):
     endpoint,body=params(record,prompt,[url])
     write(marker,dict(state='submitting',endpoint=endpoint))
     submitted=request('POST',endpoint,body,single=True)
+    if submitted.get('nsfw_detected'):
+        raise ValueError('A2E 内容审核拦截了本次请求，未生成图片。')
     id=submitted.get('_id')
     if not isinstance(id,str) or not re.fullmatch('[A-Za-z0-9_-]{6,100}',id):
         raise ValueError('A2E 未返回任务号，请检查平台任务记录，勿重复提交。')
@@ -114,7 +121,12 @@ def recover(record,out,task_dir,endpoint,id,write):
     if not isinstance(id,str) or not re.fullmatch('[A-Za-z0-9_-]{6,100}',id):
         raise ValueError('A2E 任务号无效。')
     marker=task_dir/f"a2e-{record['key']}.json"
-    detail=API+('/userGptImage/detail/' if 'userGptImage' in endpoint else '/userText2Image/')+id
+    if 'userGptImage' in endpoint:
+        detail=API+'/userGptImage/detail/'+id
+    elif 'userNanoBanana' in endpoint:
+        detail=API+'/userNanoBanana/detail/'+id
+    else:
+        detail=API+'/userText2Image/'+id
     for _ in range(100):
         d=request('GET',detail)
         state=str(d.get('current_status','')).lower()

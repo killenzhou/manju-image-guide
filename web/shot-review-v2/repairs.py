@@ -8,7 +8,7 @@ import threading
 import time
 from pathlib import Path
 import antigravity_proxy
-from repair_policy import paid_cap, planner_choice, render_route, invocation, prompt as repair_prompt, normalize_issues
+from repair_policy import paid_cap, default_paid_cap, planner_choice, render_route, invocation, prompt as repair_prompt, normalize_issues
 
 
 def needs_codex(records):
@@ -260,7 +260,7 @@ class Repairs:
                     if target['source_sha256']!=r.get('source_sha256',r['sha256']):
                         raise ValueError('原返修镜头已变化，未重发。')
                     r.update(target)
-                r.pop('paid_cap',None) # Retry never silently inherits an old spending approval.
+                r['paid_cap']=default_paid_cap(render_route(r.get('render_route')))
                 r['feedback']=feedback
                 if visual_context and (context:=visual_context(key,feedback)) is not None:
                     r['continuity_refs']=context

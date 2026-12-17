@@ -1,13 +1,15 @@
 {
   "陆隐": {
     "default": "Character/LuYin_Xin",
-    "aliases": ["LuYin", "LuYin_Xin", "陆隐新装"],
+    "aliases": ["LuYin", "LuYin_Xin", "陆隐新装", "陆隐正常版"],
     "variants": [
       "Character/LuYin_Xin",
       "Character/LuYin_DaoShangBan",
-      "Character/LuYin_YouBiShangBanXin"
+      "Character/LuYin_ZangBan",
+      "Character/LuYin_YouBiShangBanXin",
+      "Character/LuYin_TengManChanRao"
     ],
-    "note": "默认指向常规蓝色丹宁新装(LuYin_Xin)；刀伤或右臂受伤镜头须显式指定 DaoShangBan / YouBiShangBanXin。"
+    "note": "默认指向常规黑发蓝丹宁拼皮新装(LuYin_Xin)；遇刺起用胸背刀伤渗血版(LuYin_DaoShangBan)；静止空间伤愈后用战损尘灰脏版(LuYin_ZangBan)；右臂受伤用右臂伤版(LuYin_YouBiShangBanXin)；藤蔓缠绕态用 LuYin_TengManChanRao。每个状态均沉淀了 front/side_34/side/back/face/face_34 4K多角度净图。"
   },
   "格兰妮": {
     "default": "Character/GeLanNi",
