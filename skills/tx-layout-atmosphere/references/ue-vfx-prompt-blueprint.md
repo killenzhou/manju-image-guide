@@ -1,6 +1,6 @@
 # 踏星｜UE5 质感特效提示词蓝图、气流开发指引与陆隐招数质感底线
 
-> **基准出处**：Dreamina 画布 [`7cc32ca4-a9a5-4ea0-901b-cedfeb0a06d9`](https://jimeng.jianying.com/ai-tool/ai-canvas/7cc32ca4-a9a5-4ea0-901b-cedfeb0a06d9) 用户批准三图（`Ep003_sc006_014`、`Ep003_sc001_002`、`Ep003_sc002_026`），已正式入库 [`.vfx/style-references.json`](../../../.vfx/style-references.json)。
+> **基准出处**：Dreamina 画布 [`7cc32ca4-a9a5-4ea0-901b-cedfeb0a06d9`](https://jimeng.jianying.com/ai-tool/ai-canvas/7cc32ca4-a9a5-4ea0-901b-cedfeb0a06d9) 用户批准三图（`Ep003_sc006_014`、`Ep003_sc001_002`、`Ep003_sc002_026`），已正式入库 [`.vfx/style-references.json`](../../../../.vfx/style-references.json)。
 > **适用范围**：《踏星》所有后续 **气流 / 气浪 / 风压特效**开发、**陆隐全套招数渐进设计**与同类 UE5 CG 特效镜头生成。
 
 ---
@@ -11,7 +11,7 @@
 
 | 维度 | `Ep003_sc006_014`（特雷斯狂雷） | `Ep003_sc001_002`（陆隐掌心星能丝带） | `Ep003_sc002_026`（蜘蛛尸王火晶吐息） |
 |---|---|---|---|
-| **成图路径** | Ep003_sc006_014_Seedream55_VFX_v01_4K.png（`output/EP003_S01_S02_S06_VFX_Seedream55_20261123/Ep003_sc006_014_Seedream55_VFX_v01_4K.png`） | Ep003_sc001_002_Seedream55_VFX_v01_4K.png（`output/EP003_S01_S02_S06_VFX_Seedream55_20261123/Ep003_sc001_002_Seedream55_VFX_v01_4K.png`） | EP003_sc002_026_FireCrystalBreath_Seedream55_v02_4K.png（`output/EP003_sc002_026_FireCrystalBreath_Seedream55_v02_4K.png`） |
+| **成图路径** | [Ep003_sc006_014_Seedream55_VFX_v01_4K.png](../../../../output/EP003_S01_S02_S06_VFX_Seedream55_20261123/Ep003_sc006_014_Seedream55_VFX_v01_4K.png) | [Ep003_sc001_002_Seedream55_VFX_v01_4K.png](../../../../output/EP003_S01_S02_S06_VFX_Seedream55_20261123/Ep003_sc001_002_Seedream55_VFX_v01_4K.png) | [EP003_sc002_026_FireCrystalBreath_Seedream55_v02_4K.png](../../../../output/EP003_sc002_026_FireCrystalBreath_Seedream55_v02_4K.png) |
 | **景别与提示词档位** | 极低仰角广角全景 ｜ `full`（4467 字 / 4 张参考） | 25mm 手部中近景 ｜ `tight`（566 字 / 2 张参考） | 高角度广角倾斜全景 ｜ `full`（4169 字 / 5 张参考） |
 | **参考图职责组合** | 底图 + 角色 1 + VFX 分解 2 + 场景 1 | 底图 + 角色细节 1 + VFX 光球 1（极简无场景废片） | 底图 + 怪物躯体/头特写 2 + **火焰晶体道具 1** + 荒野场景 2 |
 | **核心 UE5 Shader 锚点** | 主能量 Ribbon + 树枝状高频劈裂电丝 + **10% 暗黑/墨蓝丝状外拖尾** | 将 Layout 多边形片重塑为 **半透明菲涅尔曲面 Mesh Ribbon**（薄透边亮、内部 UV 流动细纹、包裹细微星屑） | 发射因果链（喉口熔金核 → 射流主轴 + 螺旋赤红 Ribbon → **2~3 道不均匀断裂压缩气环** → 炭黑烟卷） |
@@ -107,7 +107,7 @@
 
 ## 四、陆隐招数最高美学总基准（画布 `0→1→2→3` 终版 `3`）与渐进迭代矩阵
 
-> **最高统帅基准**：自 2026-11-24 起，用户于画布 `7cc32ca4` 亲自迭代定版的节点 **`3`（`node_v994z4gbf5`，luyin_vfx_master_v3_node3.png（`.vfx/approved_anchors/luyin_vfx_master_v3_node3.png`））** 正式确立为**陆隐全部招数与效果形态、色彩与设计感的最高统一标准**，与 `014`/`002`/`026` 共同收录于 [`.vfx/style-references.json`](../../../.vfx/style-references.json)。近景防串姿态纯特效切块见 luyin_vfx_master_v3_pure_crop.png（`.vfx/approved_anchors/luyin_vfx_master_v3_pure_crop.png`）。
+> **最高统帅基准**：自 2026-11-24 起，用户于画布 `7cc32ca4` 亲自迭代定版的节点 **`3`（`node_v994z4gbf5`，[luyin_vfx_master_v3_node3.png](../../../../.vfx/approved_anchors/luyin_vfx_master_v3_node3.png)）** 正式确立为**陆隐全部招数与效果形态、色彩与设计感的最高统一标准**，与 `014`/`002`/`026` 共同收录于 [`.vfx/style-references.json`](../../../../.vfx/style-references.json)。近景防串姿态纯特效切块见 [luyin_vfx_master_v3_pure_crop.png](../../../../.vfx/approved_anchors/luyin_vfx_master_v3_pure_crop.png)。
 
 ### 1. 画布 `0 → 1 → 2 → 3` 演进拆解与前两轮 AI 试产审美纠偏
 

@@ -18,4 +18,4 @@
 ## 3. UE5 质感提示词蓝图与已批准基准
 
 - 关于如何利用**“底图三维骨架 + 净图单职责参考 + 双档提示词（`tight`/`full`）”**做出具备 UE5 实时材质感与前景景深的特效，以及**气流类特效三套原型模板**与**陆隐招数设计最低质感红线**，统一执行 [UE5 质感特效提示词蓝图、气流指引与陆隐招数底线](ue-vfx-prompt-blueprint.md)。
-- 经用户确认的画布 `7cc32ca4-a9a5-4ea0-901b-cedfeb0a06d9` 三张 UE5 基准成图及各自使用约束已登记于 [`.vfx/style-references.json`](../../../.vfx/style-references.json)。
+- 经用户确认的画布 `7cc32ca4-a9a5-4ea0-901b-cedfeb0a06d9` 三张 UE5 基准成图及各自使用约束已登记于 [`.vfx/style-references.json`](../../../../.vfx/style-references.json)。

@@ -32,14 +32,22 @@
 
 出图前只定三件事（详见[出图与审核简表](skills/tx-layout-atmosphere/references/cinematic-look-standard.md)）：锁画面、锁连续性、按景别与 VFX 需要写清光照与焦点。具体用光与材质按场次和审片反馈调整，实际镜头图和素材不纳入本仓库。
 
-## 技能清单（`skills/`）
+## 技能清单（`skills/`，详表见 [TX_SKILLS_GUIDE.md](TX_SKILLS_GUIDE.md)）
 
-| 技能目录 | 功能定位 | 核心文件与脚本 |
-| :--- | :--- | :--- |
-| [tx-layout-atmosphere](skills/tx-layout-atmosphere/SKILL.md) | **Layout → CG 电影氛围图与动态特效参考交付**<br>从 Layout/StoryBook 取证抽帧、资产与灯光对照、生成简报与 4K 交付验收；支持按镜号/剧情输出独立动态 GIF + 内嵌 GIF 的原生 PureRef 2.x `.pur` 参考板，以及整集纯图（成图+Layout 按场次分列）`.pur` 展示板导出 | `scripts/shot_delivery.py`<br>`scripts/pur_export.py`<br>`scripts/build_vfx_pur.py`<br>`scripts/search_vfx_refs.py`<br>`scripts/search_vfx_diverse.py`<br>`scripts/vfx_gif_cache.py`<br>`scripts/tx_batch_runner.py` |
-| [tx-review-render-router](skills/tx-review-render-router/SKILL.md) | **审核台单轮返修路由**<br>根据审核台 `feedback.json` 与确认记录，单轮调度 Codex 原生、A2E API 或即梦原生画布进行返修出图，只报告质检不自动循环 | `SKILL.md` |
-| [vfx-shot-design](skills/vfx-shot-design/SKILL.md) | **镜头 AI 特效设计主技能**<br>按意图选择 `Concept` / `Production` / `Hybrid` / `Style Match` 模式，规范结构分层、能量因果、人物-VFX 光照关系与 UE/Houdini 可落地建议 | `SKILL.md`<br>`references/output-standards.md` |
-| [creative-reference-search](skills/creative-reference-search/SKILL.md) | **创意参考搜索与共享参考入库**<br>跨来源检索灯光/场景/特效案例，生成每批 20 条的交互式 HTML 候选板（`board.html`），按授权规则归档可溯源参考 ID（`TXREF`）与高清关键帧 | `scripts/reference.py`<br>`scripts/media.py`<br>`assets/board.html` |
+> **2026-12-25 更新**：`tx-layout-atmosphere` 全面升级为 **V04 院线离线最终渲染新美学标准**（`AAI_Video/_lt` 底图优先、4 维参数化数值控制、景别景深标准、20 套氛围预设 `atmosphere-presets.json` 及 5 条长期硬护栏），并补齐视频重打光、达芬奇导览、资产同步与特效工作台全套技能。
+
+| 技能目录 | 功能定位 |
+| :--- | :--- |
+| [tx-layout-atmosphere](skills/tx-layout-atmosphere/SKILL.md) | **AAI/Layout → 院线离线最终渲染 4K 出图主控**（内置 `aai-final-render-workflow.md`、`atmosphere-presets.json` 20 套氛围与景深标准、`tx_batch_runner.py`、PureRef `.pur` 交付） |
+| [tx-cg-video-motion-prompt](skills/tx-cg-video-motion-prompt/SKILL.md) | **3D 写实 CG 深度驱动重打光视频提示词**（HappyWan / Wan 3.0，默认保原画，微粒/氛围先问后加，防绿网脱敏） |
+| [pv-video-relight](skills/pv-video-relight/SKILL.md) | **深度视频 + 关键帧洗视频闭环**（本地 RTX 3090 深度提取、短镜自动封装回缩 25fps、HappyWan 1080p / Wan 3.0 出片与达芬奇回填） |
+| [tx-review-render-router](skills/tx-review-render-router/SKILL.md) | **审核台单轮返修路由**（Codex / A2E / 即梦画布单轮返修） |
+| [tx-vfx-director](skills/tx-vfx-director/SKILL.md) | **踏星交互式特效工作台 v2**（局部改效、分区影响/保护区绘制与分组渲染） |
+| [vfx-shot-design](skills/vfx-shot-design/SKILL.md) | **镜头 AI 特效设计主技能**（Concept / Production / Hybrid / Style Match 与 UE 线条语言） |
+| [tx-resolve-scene-guide](skills/tx-resolve-scene-guide/SKILL.md) | **达芬奇 SCENE GUIDE 导览轨更新与同步**（HUD 压制、青色范围标记与 Zynn 热重载） |
+| [tx-art-image-sync](skills/tx-art-image-sync/SKILL.md) | **中影年年资产设计图增量同步**（查缺补齐本地 `Y:\TX\Assets`） |
+| [creative-reference-search](skills/creative-reference-search/SKILL.md) | **跨来源创意参考搜索与抖音无水印入库**（交互候选板 + `TXREF` 归档） |
+| [qimen-cinema-skill](skills/qimen-cinema-skill/SKILL.md) | **奇门影视摄影预设字典**（焦距/光圈/光比/双色温与反乱字规则本地零成本注入） |
 
 ---
 

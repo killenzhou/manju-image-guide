@@ -78,8 +78,8 @@
 从工作区运行。依赖 Python 3.11+、Pillow、FFmpeg（或 `imageio-ffmpeg`）。PureRef 2.x 仅参考板分支需要。下面以 3-6-69 为例：`237 99 1575 660` 是本例已核的预览有效区，不得机械复制到其他镜头。
 
 ```powershell
-$tool = "skills/tx-layout-atmosphere/scripts/shot_delivery.py"
-$runner = "skills/tx-layout-atmosphere/scripts/tx_batch_runner.py"
+$tool = ".agents/skills/tx-layout-atmosphere/scripts/shot_delivery.py"
+$runner = ".agents/skills/tx-layout-atmosphere/scripts/tx_batch_runner.py"
 python -X utf8 asset_vault/vault.py resolve "陆隐:front,back,face" --json
 python -X utf8 $tool frame --source "<单镜原片>" --frame 27 --active-rect 237 99 1575 660 --boundary-evidence "核对预览框四边，仅排除黑框和时间码" --out "work/shot/plate_069.png"
 python -X utf8 $tool check-brief --brief "work/shot/brief_069.json"

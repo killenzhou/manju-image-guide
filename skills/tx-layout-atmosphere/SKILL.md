@@ -1,11 +1,26 @@
 ---
 name: tx-layout-atmosphere
-description: 用于《踏星》镜头出图、同镜头精修，以及按镜号或剧情查找动态特效参考（交付 GIF、原生 PureRef .pur 和原片秒段）；核对分镜、Layout 和 UE 资产。不用于通用海报或引擎特效制作。
+description: 用于《踏星》镜头出图（AAI_Video / _lt / Layout → 院线离线最终渲染 4K 成片）、同镜头精修，以及按镜号或剧情查找动态特效参考（交付 GIF、原生 PureRef .pur 和原片秒段）；内置参数化 4 维美学控制、景别景深标准与 20 套氛围预设。不用于通用海报或引擎特效制作。
 ---
 
-# 踏星｜Layout → CG 电影氛围图
+# 踏星｜AAI / Layout → 院线离线最终渲染 4K 氛围图（V04 新美学标准）
 
-出图任务默认每镜交付**一张可审的基础图**。所有执行程序先读 [镜头交付流程](references/workflow-contract.md)，共用取证、简报、构图锁、验收和交付；CK、正式出片和返修版本都交同一[审核页](references/ck-review.md)，不分工具或模型；制作端先自检，审核端只需提意见或通过／退回。只替换 [出图适配器](references/render-adapters.md)，不替换标准。参考查找任务按下方独立入口交付，不默认出图。
+出图任务默认每镜交付**一张可审的 4K（3840px 宽，21:9 无黑边）院线最终渲染图**。**美学控制全面采用新版参数化标准**：先读 [AAI → 最终渲染工作流](references/aai-final-render-workflow.md) 与 [参数化氛围预设字典](references/atmosphere-presets.json)，共用 [镜头交付流程](references/workflow-contract.md) 的取证、简报、构图锁、验收与 [审核页](references/ck-review.md)。只替换 [出图适配器](references/render-adapters.md)，不替换标准。参考查找任务按独立入口交付，不默认出图。
+
+## 0. 新版美学控制核心标准（默认强制生效）
+
+- **底图优先级**：优先采用准确的 **`AAI_Video` 组装预览** 或 **`_lt` 灯光版视频帧**，无此类源时再回退 Layout；底图只负责机位、景别、站位、姿态与地标，**严禁在提示词里写 `100%锁定底图` 或 `UE5`（会诱发抄回实时预览塑料感）**，须显式要求重构为**院线级 3D 离线路径追踪最终成片（Path-Traced Final Render）**。
+- **双参考分离绑定**：角色 `asset_vault` Shading 净图只借造型与服装结构（禁抄灰棚平光）；同步绑定 Lookdev 质感标杆切块（`VFX/FinalRender_Lookdev:fabric_skin`、`VFX/FinalRender_Lookdev:metal_armor`）锁死真实毛孔/织物/金属磨损与克制电影高光（严禁抄参考图机位、背景或无关元素）。
+- **4 维数值控制 + 景别景深 + 20 套氛围预设**（详见 [atmosphere-presets.json](references/atmosphere-presets.json)）：
+  - `stylization`（风格化）、`richness`（浓郁度）、`haze_density`（烟雾浓度）、`dof_depth`（景深虚化）均分 `low / mid / high` 三档，**通量出片默认全 `mid`（`V04` 平衡基准）**；需要高反差海报感时单镜切 `richness=high`（`V05`）。
+  - 景深按景别自动落位：`ELS/LS` `24mm f/4–5.6 (low)`、`WS` `24–35mm f/2.8–4 (low)`、`MS/OTS` `35–50mm f/2.0–2.8 (mid)`、`MCU` `50mm f/1.8–2.0 (mid)`、`CU` `85mm f/1.6–1.8 (high)`、`ECU/Macro` `100mm Macro f/2.0 (high)`；同场相邻同景别严禁跳景深。
+  - 按剧本时段与情绪选用 20 套预设（`dusk_storm`、`dawn_morning`、`outdoor_sunrise`、`golden_sunset`、`red_sky_apocalypse`、`orange_atmosphere`、`night_clear`、`night_overcast`、`combat_intense`、`memory_flashback`、`lonely_cold`、`rain_storm`、`snow_fall`、`fog_mist`、`smog_haze`、`sandstorm_dust`、`space_void`、`starry_night`、`interior_cinematic`、`interior_dark`）并注入奇门摄影光比、双色温与反乱字规则，确保**同场严格氛围接戏**。
+- **五条长期硬护栏**：
+  1. **动态环境氛围先问后加**：烟雾、灰烬、风沙、落叶、下雨、下雪、闪电打雷等元素须先列清单说明“加什么与为什么加”，经用户确认后再写入。
+  2. **本地资产/设计图按需回查**：默认不翻全库，仅当用户指出“场景或人物不对”或发现缺发/穿帮时触发回查。
+  3. **剧情受妆与战损**：打斗戏及战后衔接戏按剧本因果延续汗渍、灰尘、血污、烟熏与破损。
+  4. **底图人物无发必补**：底图人物缺发/光头占位（如 XGen 未渲染）时必须主动补全真实分缕头发，且双看**设定图（Design）与 Shading 图**。
+  5. **脸型与环境结构一致性强锁**：严禁换脸/过度美型化、严禁擅自推拉景别、严禁增删门窗/屏幕/灯带或怪兽复眼与肢体数量。
 
 ## 入口选择
 

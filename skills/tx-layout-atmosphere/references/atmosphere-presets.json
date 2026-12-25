@@ -1,0 +1,310 @@
+{
+  "version": "1.0",
+  "baseline": "V04_FinalRender",
+  "updated_at": "2026-12-25",
+  "numeric_controls": {
+    "description": "3维数值控制标尺（1-10，默认均为 mid = V04 通量出片平衡基准；high 对应 V05 重浓郁高对比）",
+    "stylization": {
+      "low": { "score": 3, "prompt_clause": "高度忠实AAI底图几何与原有光色走向，仅做真实PBR材质与去塑料感离线重渲染" },
+      "mid": { "score": 6, "prompt_clause": "保留底图机位、姿态与地标，适度替换平淡天空并重构电影级全局光照与人物塑形（V04默认通量基准）" },
+      "high": { "score": 9, "prompt_clause": "大胆重打光、彻底替换戏剧性天空与云海，强舞台聚光切割与海报级DI调色重构（V05高风格化）" }
+    },
+    "richness": {
+      "low": { "score": 3, "prompt_clause": "低反差自然克制胶片影调，暗部柔和抬起，色彩清淡真实" },
+      "mid": { "score": 6, "prompt_clause": "均衡浓郁电影DI调色，冷暖分层鲜明且暗部通透保留细节，高光柔和滚降不死白（V04默认通量基准）" },
+      "high": { "score": 9, "prompt_clause": "极浓郁深沉高反差DI调色，暗部压入厚重冷青黑，零雾白发灰，锋利Kicker高光切割（V05浓郁基准）" }
+    },
+    "haze_density": {
+      "low": { "score": 2, "prompt_clause": "空气清透，仅在远景地平线带极轻微大气透视衰减，近景零烟雾遮挡" },
+      "mid": { "score": 5, "prompt_clause": "自然薄雾与低空稀疏流动残烟/尘雾，层次清晰托出空间纵深与体积光束（V04默认通量基准）" },
+      "high": { "score": 8, "prompt_clause": "厚重浓雾与翻涌烟尘贯穿中远景，强烈丁达尔体积光柱（God Rays）穿透雾层" }
+    },
+    "dof_depth": {
+      "low": { "score": 3, "aperture": "f/4 - f/5.6", "prompt_clause": "较深电影景深，主体与中远景环境结构均清晰可读，仅极远天际线轻柔衰减" },
+      "mid": { "score": 5, "aperture": "f/2.0 - f/2.8", "prompt_clause": "标准电影浅景深，主体锐利清晰，前景遮挡与远景背景自然柔化分离（V04默认通量基准）" },
+      "high": { "score": 8, "aperture": "f/1.4 - f/1.8", "prompt_clause": "极浅电影景深，仅眼神/手部/关键道具刀锋清晰，背景融化为柔和椭圆形变形光斑（Creamy Anamorphic Bokeh）" }
+    }
+  },
+  "dof_by_shot_size": {
+    "ELS/LS": { "lens": "24mm", "aperture": "f/4 - f/5.6", "default_dof": "low", "focus_rule": "全场景地标与人物小尺度均清晰，仅前景极近碎石微虚，远景靠空气透视分层" },
+    "WS": { "lens": "24mm - 35mm", "aperture": "f/2.8 - f/4", "default_dof": "low", "focus_rule": "主体与主要建筑地标清晰，远山/云海自然柔和" },
+    "MS": { "lens": "35mm - 50mm", "aperture": "f/2.0 - f/2.8", "default_dof": "mid", "focus_rule": "焦点锁人物上半身与动作中心，背景建筑自然虚化保留可辨轮廓" },
+    "OTS": { "lens": "35mm - 50mm", "aperture": "f/2.0", "default_dof": "mid", "focus_rule": "前景过肩背影/后脑自然柔化虚化，焦点严格锁在被看角色双眸" },
+    "MCU": { "lens": "50mm", "aperture": "f/1.8 - f/2.0", "default_dof": "mid", "focus_rule": "焦点锁人物双眼与表情中心，背景铁塔/云海丝滑光学虚化" },
+    "CU": { "lens": "85mm", "aperture": "f/1.6 - f/1.8", "default_dof": "high", "focus_rule": "仅五官/手部关键细节刀锋锐利，耳后与背景彻底融化为电影光斑" },
+    "ECU/Macro": { "lens": "100mm Macro", "aperture": "f/2.0", "default_dof": "high", "focus_rule": "微距焦点死锁虹膜/指尖/道具纹理，垂落发梢与周边自然虚化" },
+    "rules": [
+      "不虚糊任何叙事关键元素（眼神、手势、伤痕、道具、需辨认标志）",
+      "同场相邻同景别镜头必须保持景深档位一致，禁止跳戏",
+      "前景遮挡物（如尸体肩背、铁栏杆、手掌）允许自然柔化虚化以建立空间层次"
+    ]
+  },
+  "default_levels": {
+    "stylization": "mid",
+    "richness": "mid",
+    "haze_density": "mid",
+    "dof_depth": "mid"
+  },
+  "presets": [
+    {
+      "id": "dusk_storm",
+      "name": "黄昏风暴暮色",
+      "qimen": "industrial_sci_fi",
+      "lens_ws": "24mm / f/4",
+      "lens_cu": "50mm / f/1.8",
+      "ratio": "6:1",
+      "temp_shadow_k": 7500,
+      "temp_key_k": 3200,
+      "sky": "压低厚重的冷青灰与暗靛积雨风暴云海，地平线撕开狭长熔金琥珀破云裂隙",
+      "lighting_di": "冷青靛阴影对撞克制暖琥珀高光，伦勃朗侧逆塑形+负补光，全景压暗65%两侧废墟配斜向破云光柱",
+      "optional_dynamic": "战后薄残烟、微量浮尘"
+    },
+    {
+      "id": "dawn_morning",
+      "name": "清晨破晓",
+      "qimen": "large_format_naturalism",
+      "lens_ws": "24mm / f/4",
+      "lens_cu": "50mm / f/1.8",
+      "ratio": "4:1",
+      "temp_shadow_k": 7800,
+      "temp_key_k": 4800,
+      "sky": "清冷青紫晨曦过渡至地平线淡粉金鱼肚白，薄云疏散通透",
+      "lighting_di": "冷蓝晨影中透出微弱柔暖晨光斜掠轮廓，地面露水湿润微反光，清冽希望感",
+      "optional_dynamic": "贴地晨雾、微小浮尘"
+    },
+    {
+      "id": "outdoor_sunrise",
+      "name": "室外朝阳",
+      "qimen": "epic_fantasy_realism",
+      "lens_ws": "24mm / f/4",
+      "lens_cu": "50mm / f/2.0",
+      "ratio": "5:1",
+      "temp_shadow_k": 6800,
+      "temp_key_k": 3800,
+      "sky": "初升朝阳穿透低云层，暖金光芒铺开清朗淡青天穹",
+      "lighting_di": "低角度朝阳拉出修长清透投影，人物迎光金边与冷青暗面平衡，朝气与史诗并存",
+      "optional_dynamic": "逆光金色薄雾、微风草屑"
+    },
+    {
+      "id": "golden_sunset",
+      "name": "夕阳黄金时刻",
+      "qimen": "large_format_naturalism",
+      "lens_ws": "35mm / f/2.8",
+      "lens_cu": "85mm / f/1.6",
+      "ratio": "5:1",
+      "temp_shadow_k": 6200,
+      "temp_key_k": 3000,
+      "sky": "辽阔琥珀金与柔暖珊瑚橘落日晚霞，云底镀满温润金边",
+      "lighting_di": "低角度黄金时刻暖光穿透发丝与皮肤透出红润次表面散射，阴影微紫青，柔和怀旧",
+      "optional_dynamic": "逆光浮尘金屑"
+    },
+    {
+      "id": "red_sky_apocalypse",
+      "name": "红色天空（末世异象）",
+      "qimen": "industrial_sci_fi",
+      "lens_ws": "24mm / f/4",
+      "lens_cu": "50mm / f/1.8",
+      "ratio": "8:1",
+      "temp_shadow_k": 6500,
+      "temp_key_k": 2200,
+      "sky": "翻涌压抑的暗绯红与焦褐末世血云，云隙透出炽热猩红天光",
+      "lighting_di": "暗炭冷灰阴影对撞血红天穹侧逆光，危险压迫感强烈，金属与湿泥映出血色高光",
+      "optional_dynamic": "焦黑灰烬、暗红火星、热浪烟尘"
+    },
+    {
+      "id": "orange_atmosphere",
+      "name": "橙色氛围（焦热/废土）",
+      "qimen": "industrial_sci_fi",
+      "lens_ws": "24mm / f/4",
+      "lens_cu": "50mm / f/1.8",
+      "ratio": "6:1",
+      "temp_shadow_k": 5600,
+      "temp_key_k": 2600,
+      "sky": "浓烈暖橙与焦糖沙尘暮云，高光呈克制熔橙过渡",
+      "lighting_di": "浓郁暖橙主导光场搭配深棕冷褐暗部，粗粝沙土与锈铁质感突出，焦热压抑",
+      "optional_dynamic": "漂浮热尘、火星灰烬"
+    },
+    {
+      "id": "night_clear",
+      "name": "夜戏（清朗/巨月冷夜）",
+      "qimen": "gothic_fairy_tale",
+      "lens_ws": "24mm / f/2.8",
+      "lens_cu": "50mm / f/1.8",
+      "ratio": "6:1",
+      "temp_shadow_k": 8200,
+      "temp_key_k": 7800,
+      "sky": "深邃冷靛蓝夜空托起立体浮雕感冷白月球（清晰环形山与月海，非死白圆盘）",
+      "lighting_di": "冷银月光强背光切出锐利银边轮廓，正面仅留克制弱暖灰反弹光（3800K）托眼神与伤痕",
+      "optional_dynamic": "稀薄流动冷夜雾"
+    },
+    {
+      "id": "night_overcast",
+      "name": "乌云夜戏",
+      "qimen": "neo_noir",
+      "lens_ws": "24mm / f/2.8",
+      "lens_cu": "50mm / f/1.8",
+      "ratio": "8:1",
+      "temp_shadow_k": 8500,
+      "temp_key_k": 5200,
+      "sky": "厚重漆黑与深靛墨蓝乌云密布遮月，仅云层边缘透出极其微弱冷灰暗光",
+      "lighting_di": "极低调 8:1 照明，深度负补光，依赖实景微光/火光/灯具切出主体轮廓与湿滑地面反光",
+      "optional_dynamic": "沉重夜雾、远方闷雷闪电"
+    },
+    {
+      "id": "combat_intense",
+      "name": "打斗氛围",
+      "qimen": "industrial_sci_fi",
+      "lens_ws": "24mm / f/2.8",
+      "lens_cu": "50mm / f/1.8",
+      "ratio": "8:1",
+      "temp_shadow_k": 7600,
+      "temp_key_k": 3400,
+      "sky": "压抑暴烈的冷青暗靛碎云与撕裂感天光",
+      "lighting_di": "强背光穿透烟尘拉出锐利轮廓分离动作剪影，汗渍/血污/战损受妆强化，VFX接触光与环境反射明确",
+      "optional_dynamic": "扬尘气浪、碎屑、火花、烟雾"
+    },
+    {
+      "id": "memory_flashback",
+      "name": "回忆效果",
+      "qimen": "large_format_naturalism",
+      "lens_ws": "35mm / f/2.0",
+      "lens_cu": "85mm / f/1.6",
+      "ratio": "4:1",
+      "temp_shadow_k": 6000,
+      "temp_key_k": 3100,
+      "sky": "温柔朦胧的琥珀金与淡雾紫渐变天穹，空气带柔润光晕",
+      "lighting_di": "低对比怀旧胶片过渡，逆光边缘柔化晕散（Halation），肤色健康温润，极浅景深剥离现实",
+      "optional_dynamic": "缓慢漂浮金色尘埃微粒"
+    },
+    {
+      "id": "lonely_cold",
+      "name": "孤独清冷",
+      "qimen": "large_format_naturalism",
+      "lens_ws": "24mm / f/4",
+      "lens_cu": "85mm / f/1.8",
+      "ratio": "5:1",
+      "temp_shadow_k": 8200,
+      "temp_key_k": 5500,
+      "sky": "空旷低饱和冷灰蓝阴郁高天，大面积负空间留白",
+      "lighting_di": "冷灰漫射为主，极微弱冷白轮廓光分离孤立主体，低饱和褪色高级电影调色",
+      "optional_dynamic": "稀疏冷风微尘、冷雾"
+    },
+    {
+      "id": "rain_storm",
+      "name": "下雨",
+      "qimen": "neo_noir",
+      "lens_ws": "35mm / f/2.8",
+      "lens_cu": "50mm / f/1.8",
+      "ratio": "8:1",
+      "temp_shadow_k": 7200,
+      "temp_key_k": 3200,
+      "sky": "低垂阴暗冷蓝灰积雨云层",
+      "lighting_di": "湿透发丝、衣物与金属表面呈现高光镜面湿反射，地面积水涟漪倒映光源，冷蓝雨幕配局部暖点睛",
+      "optional_dynamic": "斜织雨丝（逆光提亮）、水花溅起、雨雾"
+    },
+    {
+      "id": "snow_fall",
+      "name": "下雪",
+      "qimen": "large_format_naturalism",
+      "lens_ws": "24mm / f/4",
+      "lens_cu": "50mm / f/1.8",
+      "ratio": "4:1",
+      "temp_shadow_k": 8000,
+      "temp_key_k": 5000,
+      "sky": "柔和灰白冷蓝雪云，漫射天光清透",
+      "lighting_di": "积雪表面带柔和冷蓝阴影与微弱晶粒反光，人物肩发积雪自然，哈气与冷暖对比克制",
+      "optional_dynamic": "飘落雪花（前大后小景深虚化）、寒风雪雾"
+    },
+    {
+      "id": "fog_mist",
+      "name": "雾",
+      "qimen": "large_format_naturalism",
+      "lens_ws": "35mm / f/4",
+      "lens_cu": "50mm / f/2.0",
+      "ratio": "4:1",
+      "temp_shadow_k": 7200,
+      "temp_key_k": 4800,
+      "sky": "隐没在乳白冷青厚雾中的柔和天幕",
+      "lighting_di": "前中远景按空气透视极强衰减分层，远景建筑化作淡影剪影，主体清晰边缘微柔",
+      "optional_dynamic": "贴地流动浓雾、层叠山谷雾"
+    },
+    {
+      "id": "smog_haze",
+      "name": "雾霾",
+      "qimen": "industrial_sci_fi",
+      "lens_ws": "24mm / f/4",
+      "lens_cu": "50mm / f/2.0",
+      "ratio": "5:1",
+      "temp_shadow_k": 5800,
+      "temp_key_k": 3400,
+      "sky": "压抑浑浊的黄灰琥珀工业霾穹",
+      "lighting_di": "散射漫射光强，远景对比度迅速塌陷，逆光处形成浑厚昏黄光晕与末世窒息感",
+      "optional_dynamic": "厚重尘霾、低空悬浮颗粒"
+    },
+    {
+      "id": "sandstorm_dust",
+      "name": "风沙",
+      "qimen": "industrial_sci_fi",
+      "lens_ws": "24mm / f/4",
+      "lens_cu": "50mm / f/2.0",
+      "ratio": "6:1",
+      "temp_shadow_k": 5200,
+      "temp_key_k": 2800,
+      "sky": "黄褐暗橙沙暴卷云蔽日，天际模糊",
+      "lighting_di": "一致风向裹挟黄沙，强斜射穿透沙幕拉出粗粝体积光，人物眯眼护脸、衣发沾满沙尘",
+      "optional_dynamic": "定向飞沙、滚地沙雾、碎屑"
+    },
+    {
+      "id": "space_void",
+      "name": "太空",
+      "qimen": "industrial_sci_fi",
+      "lens_ws": "24mm / f/5.6",
+      "lens_cu": "50mm / f/2.8",
+      "ratio": "10:1",
+      "temp_shadow_k": 9000,
+      "temp_key_k": 5600,
+      "sky": "纯净深邃漆黑宇宙真空，远处微弱星尘与星系弧光",
+      "lighting_di": "硬朗无空气散射恒星直射高光对撞近乎纯黑背光面，星球反照光（Earthshine）微弱勾出暗部边缘",
+      "optional_dynamic": "零空气雾气（仅限舰体喷口/残骸微屑）"
+    },
+    {
+      "id": "starry_night",
+      "name": "星空",
+      "qimen": "epic_fantasy_realism",
+      "lens_ws": "24mm / f/2.0",
+      "lens_cu": "50mm / f/1.8",
+      "ratio": "6:1",
+      "temp_shadow_k": 8500,
+      "temp_key_k": 6000,
+      "sky": "澄澈深邃午夜靛蓝苍穹，银河星带与清晰璀璨星点层次丰富",
+      "lighting_di": "星光与微弱天光勾出地面地标与人物剪影轮廓，暗部深邃干净无噪点，宏大浪漫孤寂",
+      "optional_dynamic": "极淡高空薄云、微弱星芒"
+    },
+    {
+      "id": "interior_cinematic",
+      "name": "室内（常规/日内）",
+      "qimen": "large_format_naturalism",
+      "lens_ws": "24mm / f/2.8",
+      "lens_cu": "50mm / f/1.8",
+      "ratio": "4:1",
+      "temp_shadow_k": 6800,
+      "temp_key_k": 3400,
+      "sky": "窗外过曝克制的柔和天光或冷青暮色",
+      "lighting_di": "实用光源（窗光/台灯/屏幕）建立真实方向性光影，墙面与桌面接收柔和反弹光与Contact AO",
+      "optional_dynamic": "窗光路径内的微弱浮尘"
+    },
+    {
+      "id": "interior_dark",
+      "name": "室内暗调（地下/密室/夜内）",
+      "qimen": "neo_noir",
+      "lens_ws": "24mm / f/2.8",
+      "lens_cu": "50mm / f/1.8",
+      "ratio": "8:1",
+      "temp_shadow_k": 7500,
+      "temp_key_k": 2900,
+      "sky": "封闭暗空间无自然天光",
+      "lighting_di": "低调 8:1 照明，单一强实用光源（工业灯/火光/能量核心）切亮主体并投下硬朗几何阴影，四周沉入深暗冷青",
+      "optional_dynamic": "微弱水汽冷雾、浮尘光柱"
+    }
+  ]
+}
